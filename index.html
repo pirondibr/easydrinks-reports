@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyDrinks &mdash; Relatorios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF6;
+  --surface: #FFFFFF;
+  --border: #E5E2D6;
+  --ink: #1A1A1A;
+  --ink-2: #3D3D3D;
+  --muted: #7A766B;
+  --navy: #0F2942;
+  --champagne: #B8956A;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+.wrap { max-width: 900px; width: 100%; }
+.eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--champagne); font-weight: 600; margin-bottom: 18px;
+}
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600; font-size: 3rem; line-height: 1.05;
+  color: var(--navy); letter-spacing: -0.01em; margin-bottom: 12px;
+}
+.subtitle {
+  font-size: 1.05rem; color: var(--ink-2); margin-bottom: 48px;
+  max-width: 640px;
+}
+.reports { display: grid; gap: 16px; }
+.report {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px 32px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.report:hover {
+  border-color: var(--champagne);
+  box-shadow: 0 4px 24px rgba(15,41,66,0.06);
+  transform: translateY(-2px);
+}
+.r-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem; color: var(--champagne);
+  letter-spacing: 0.15em; font-weight: 600; margin-bottom: 6px;
+}
+.r-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.65rem; font-weight: 600; color: var(--navy);
+  letter-spacing: -0.005em; line-height: 1.15; margin-bottom: 6px;
+}
+.r-desc { font-size: 0.92rem; color: var(--muted); max-width: 560px; }
+.r-cta {
+  color: var(--champagne); font-weight: 600;
+  font-size: 0.95rem; letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.foot {
+  margin-top: 48px; font-size: 0.78rem;
+  color: var(--muted); text-align: center;
+}
+@media (max-width: 640px) {
+  h1 { font-size: 2rem; }
+  .report { grid-template-columns: 1fr; gap: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Confidential &middot; Strategic Reports</div>
+  <h1>EasyDrinks &mdash; Painel de Relatorios</h1>
+  <p class="subtitle">Inteligencia de marketing e analise de mercado para EasyDrinks. Selecione um relatorio abaixo para visualizar.</p>
+
+  <div class="reports">
+    <a class="report" href="./market-intelligence.html">
+      <div>
+        <div class="r-num">01 &mdash; Mercado</div>
+        <div class="r-title">Market Intelligence &mdash; Volume de Busca</div>
+        <div class="r-desc">Analise de tendencias de busca para 5 marcas/keywords do segmento de drinks e xaropes, com dados historicos de 2020 a 2026 (DataForSEO / Google Ads).</div>
+      </div>
+      <div class="r-cta">Abrir &rarr;</div>
+    </a>
+
+    <a class="report" href="./influencers.html">
+      <div>
+        <div class="r-num">02 &mdash; Influencers</div>
+        <div class="r-title">Influencer Collaboration Report</div>
+        <div class="r-desc">Performance das 48 colaboracoes com 31 influenciadores no perfil &#64;easydrinks.oficial, com ranking por engajamento e catalogo completo de posts.</div>
+      </div>
+      <div class="r-cta">Abrir &rarr;</div>
+    </a>
+  </div>
+
+  <div class="foot">Atualizado em Maio de 2026</div>
+</div>
+</body>
+</html>

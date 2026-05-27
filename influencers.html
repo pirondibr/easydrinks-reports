@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyDrinks &mdash; Influencer Collaboration Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF6;
+  --surface: #FFFFFF;
+  --surface-2: #F4F2EA;
+  --border: #E5E2D6;
+  --border-strong: #C9C4B0;
+  --ink: #1A1A1A;
+  --ink-2: #3D3D3D;
+  --muted: #7A766B;
+  --muted-2: #A8A399;
+  --navy: #0F2942;
+  --navy-soft: #1E4060;
+  --champagne: #B8956A;
+  --champagne-soft: #D9C19E;
+  --up: #2D6A4F;
+  --up-bg: #E8F0EC;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--navy); text-decoration: none; }
+a:hover { color: var(--champagne); }
+
+/* HEADER */
+.report-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 56px 48px 40px;
+}
+.report-header-inner { max-width:1280px; margin:0 auto; }
+.eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--champagne); font-weight: 600; margin-bottom: 18px;
+}
+.report-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600; font-size: 3.2rem; line-height: 1.05;
+  color: var(--navy); letter-spacing: -0.01em; margin-bottom: 8px;
+}
+.report-subtitle {
+  font-size: 1.05rem; color: var(--ink-2); font-weight: 400;
+  max-width: 720px;
+}
+.report-meta {
+  display: flex; gap: 32px; flex-wrap: wrap;
+  margin-top: 28px; padding-top: 22px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem; color: var(--muted);
+}
+.report-meta div span { color: var(--ink); font-weight: 500; margin-left: 6px; }
+
+/* CONTAINER */
+.container { max-width: 1280px; margin: 0 auto; padding: 48px; }
+
+/* SECTION */
+.section { margin-bottom: 64px; }
+.section-header { margin-bottom: 22px; }
+.section-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem; color: var(--champagne);
+  letter-spacing: 0.15em; font-weight: 600;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 600; color: var(--navy);
+  letter-spacing: -0.005em; line-height: 1.15;
+}
+.section-desc {
+  color: var(--muted); font-size: 0.92rem; max-width: 720px;
+  margin-top: 6px;
+}
+
+/* KPIs */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.kpi {
+  background: var(--surface);
+  padding: 24px 26px;
+  border-left: 3px solid transparent;
+}
+.kpi.accent { border-left-color: var(--champagne); }
+.kpi-label {
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600; margin-bottom: 12px;
+}
+.kpi-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 600; color: var(--navy);
+  line-height: 1; letter-spacing: -0.01em;
+}
+.kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+
+/* INFLUENCER CARDS */
+.influencer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(540px, 1fr));
+  gap: 20px;
+}
+.influencer-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.influencer-card:hover {
+  border-color: var(--champagne);
+  box-shadow: 0 4px 24px rgba(15,41,66,0.06);
+}
+.ic-head {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.ic-rank {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem; font-weight: 600;
+  color: var(--champagne);
+}
+.ic-handle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 600;
+  color: var(--navy); text-decoration: none;
+  letter-spacing: -0.005em; line-height: 1.1;
+}
+.ic-handle:hover { color: var(--champagne); }
+.ic-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+.ic-headline { text-align: right; }
+.ic-headline-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem; font-weight: 600;
+  color: var(--navy); line-height: 1;
+}
+.ic-headline-label {
+  font-size: 0.66rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted);
+  margin-top: 4px; font-weight: 600;
+}
+.ic-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+.ic-metric {
+  padding: 16px 18px;
+  border-right: 1px solid var(--border);
+}
+.ic-metric:last-child { border-right: none; }
+.ic-metric-label {
+  font-size: 0.65rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted);
+  font-weight: 600; margin-bottom: 6px;
+}
+.ic-metric-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.02rem; font-weight: 600;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.ic-posts-title {
+  font-size: 0.65rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted);
+  font-weight: 600;
+  padding: 16px 24px 10px;
+}
+.ic-posts {
+  padding: 0 24px 22px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.post-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 7px 11px;
+  text-decoration: none;
+  transition: all 0.15s;
+  min-width: 84px;
+}
+.post-link:hover {
+  border-color: var(--champagne);
+  background: #FFF;
+  transform: translateY(-1px);
+}
+.pl-date {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem; color: var(--muted);
+  font-weight: 500; letter-spacing: 0.02em;
+}
+.pl-eng {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem; color: var(--navy);
+  font-weight: 600; margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* TABLE */
+.featured-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15,41,66,0.04), 0 4px 24px rgba(15,41,66,0.06);
+}
+.table-meta {
+  padding: 16px 24px; border-bottom: 1px solid var(--border);
+  display: flex; gap: 14px; align-items: center;
+  font-size: 0.78rem; color: var(--muted);
+  letter-spacing: 0.04em;
+  flex-wrap: wrap;
+}
+.table-meta input {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 8px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: var(--ink);
+  outline: none;
+  width: 280px;
+  transition: border-color 0.15s;
+}
+.table-meta input:focus { border-color: var(--champagne); }
+.legend-dot {
+  display: inline-block; width: 10px; height: 10px;
+  border-radius: 2px; vertical-align: middle; margin-right: 6px;
+  border: 1px solid var(--border-strong);
+}
+.row-count { margin-left: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+.featured-table thead th {
+  background: var(--surface-2);
+  color: var(--navy);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 14px 14px; text-align: left;
+  border-bottom: 2px solid var(--navy);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.featured-table thead th.num { text-align: right; }
+.featured-table thead th:hover { color: var(--champagne); }
+.featured-table thead th .arrow {
+  display: inline-block; margin-left: 4px;
+  font-size: 0.65rem; color: var(--champagne);
+}
+.featured-table tbody tr { border-bottom: 1px solid var(--border); }
+.featured-table tbody tr:last-child { border-bottom: none; }
+.featured-table tbody tr:hover { background: rgba(184,149,106,0.06); }
+.featured-table td {
+  padding: 13px 14px;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+.featured-table td.num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+.featured-table td.idx { color: var(--muted); font-weight: 600; }
+.featured-table td.heat { color: var(--ink); font-weight: 600; }
+.featured-table td.inf { white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.featured-table td.inf a { color: var(--navy); font-weight: 600; }
+.featured-table td.inf a:hover { color: var(--champagne); }
+.featured-table td.cap {
+  max-width: 340px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  color: var(--ink-2); font-size: 0.84rem;
+}
+.post-link-table {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem; font-weight: 600;
+  color: var(--champagne);
+  letter-spacing: 0.03em;
+}
+.post-link-table:hover { color: var(--navy); }
+
+/* FOOTER */
+.report-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 32px 48px;
+  margin-top: 32px;
+}
+.report-footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; gap: 32px; flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.78rem; color: var(--muted);
+}
+.report-footer strong { color: var(--ink); font-weight: 600; }
+
+@media print {
+  body { background: white; }
+  .report-header { padding: 32px; }
+  .container { padding: 32px; }
+  .influencer-card { break-inside: avoid; }
+  .featured-table { break-inside: avoid; }
+}
+
+@media (max-width: 980px) {
+  .report-header, .container, .report-footer { padding-left: 24px; padding-right: 24px; }
+  .report-title { font-size: 2.2rem; }
+  .influencer-grid { grid-template-columns: 1fr; }
+  .ic-metrics { grid-template-columns: repeat(2, 1fr); }
+  .ic-metric:nth-child(2) { border-right: none; }
+  .ic-metric:nth-child(1), .ic-metric:nth-child(2) { border-bottom: 1px solid var(--border); }
+  .table-meta input { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header class="report-header">
+  <div class="report-header-inner">
+    <div class="eyebrow">Confidential &middot; Influencer Marketing Intelligence</div>
+    <h1 class="report-title">EasyDrinks &mdash; Influencer Collaboration Report</h1>
+    <p class="report-subtitle">Analise das colaboracoes com influenciadores no perfil <a href="https://www.instagram.com/easydrinks.oficial/" target="_blank" style="color:var(--navy);font-weight:600;">@easydrinks.oficial</a>, filtrando posts de co-autoria e excluindo conteudo proprio da marca.</p>
+    <div class="report-meta">
+      <div>Perfil analisado:<span>@easydrinks.oficial</span></div>
+      <div>Universo:<span>200 posts</span></div>
+      <div>Colaboracoes:<span>48 posts (24.0%)</span></div>
+      <div>Emitido em:<span>27 de May de 2026</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">01 &mdash; Visao Geral</div>
+      <h2 class="section-title">Indicadores Consolidados</h2>
+      <p class="section-desc">Metricas agregadas das 48 colaboracoes identificadas, considerando apenas posts em que a marca aparece como co-autora junto a outro perfil.</p>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi accent">
+        <div class="kpi-label">Colaboracoes</div>
+        <div class="kpi-value">48</div>
+        <div class="kpi-sub">de 200 posts do perfil &middot; 24.0% do total</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Influenciadores</div>
+        <div class="kpi-value">31</div>
+        <div class="kpi-sub">perfis distintos em co-autoria</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Likes acumulados</div>
+        <div class="kpi-value">57.612</div>
+        <div class="kpi-sub">soma de todas as colaboracoes</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Comments acumulados</div>
+        <div class="kpi-value">1.435</div>
+        <div class="kpi-sub">somatorio do periodo</div>
+      </div>
+      <div class="kpi accent">
+        <div class="kpi-label">Engajamento total</div>
+        <div class="kpi-value">59.047</div>
+        <div class="kpi-sub">media de 1.230 por colaboracao</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">02 &mdash; Ranking de Influenciadores</div>
+      <h2 class="section-title">Performance por Parceiro</h2>
+      <p class="section-desc">Influenciadores ordenados pelo engajamento total das colaboracoes. Cada card lista os posts realizados em parceria, com data e engajamento individual.</p>
+    </div>
+    <div class="influencer-grid">
+      
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">01</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/casa.loft320/" target="_blank">@casa.loft320</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">31.106</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">30.597</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">509</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">31.106</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">30.597</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DR5Qw9vEfYq" target="_blank" title="2025-12-05 &middot; 30.597 likes &middot; 509 comments"><span class="pl-date">2025-12-05</span><span class="pl-eng">31.106</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">02</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/patibomm/" target="_blank">@patibomm</a>
+          <div class="ic-meta">5 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">6.546</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">6.441</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">105</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">1.309</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">1.288</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DP41n11DGMF" target="_blank" title="2025-10-16 &middot; 4.095 likes &middot; 51 comments"><span class="pl-date">2025-10-16</span><span class="pl-eng">4.146</span></a><a class="post-link" href="https://www.instagram.com/p/DSYHO0-j6Z3" target="_blank" title="2025-12-17 &middot; 798 likes &middot; 12 comments"><span class="pl-date">2025-12-17</span><span class="pl-eng">810</span></a><a class="post-link" href="https://www.instagram.com/p/DSyAON2D-te" target="_blank" title="2025-12-27 &middot; 556 likes &middot; 11 comments"><span class="pl-date">2025-12-27</span><span class="pl-eng">567</span></a><a class="post-link" href="https://www.instagram.com/p/DUTHdI8DYK9" target="_blank" title="2026-02-03 &middot; 528 likes &middot; 22 comments"><span class="pl-date">2026-02-03</span><span class="pl-eng">550</span></a><a class="post-link" href="https://www.instagram.com/p/DRmXA27DZ8g" target="_blank" title="2025-11-28 &middot; 464 likes &middot; 9 comments"><span class="pl-date">2025-11-28</span><span class="pl-eng">473</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">03</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/vitoh.noia/" target="_blank">@vitoh.noia</a>
+          <div class="ic-meta">4 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">6.240</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">6.114</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">126</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">1.560</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">1.528</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DUwB5KPgay2" target="_blank" title="2026-02-14 &middot; 2.534 likes &middot; 42 comments"><span class="pl-date">2026-02-14</span><span class="pl-eng">2.576</span></a><a class="post-link" href="https://www.instagram.com/p/DSVyiP_gX4F" target="_blank" title="2025-12-16 &middot; 1.631 likes &middot; 21 comments"><span class="pl-date">2025-12-16</span><span class="pl-eng">1.652</span></a><a class="post-link" href="https://www.instagram.com/p/DTYzq76gZcf" target="_blank" title="2026-01-11 &middot; 1.008 likes &middot; 10 comments"><span class="pl-date">2026-01-11</span><span class="pl-eng">1.018</span></a><a class="post-link" href="https://www.instagram.com/p/DRai1ufAeG8" target="_blank" title="2025-11-23 &middot; 941 likes &middot; 53 comments"><span class="pl-date">2025-11-23</span><span class="pl-eng">994</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">04</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/luizalea/" target="_blank">@luizalea</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">2.764</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">2.747</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">17</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">2.764</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">2.747</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DVRASZpEbVU" target="_blank" title="2026-02-27 &middot; 2.747 likes &middot; 17 comments"><span class="pl-date">2026-02-27</span><span class="pl-eng">2.764</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">05</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/thaigoconsani/" target="_blank">@thaigoconsani</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">2.472</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">2.356</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">116</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">2.472</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">2.356</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DKkvXFaPyea" target="_blank" title="2025-06-06 &middot; 2.356 likes &middot; 116 comments"><span class="pl-date">2025-06-06</span><span class="pl-eng">2.472</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">06</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/gabdomingues/" target="_blank">@gabdomingues</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">2.472</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">2.356</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">116</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">2.472</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">2.356</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DKkvXFaPyea" target="_blank" title="2025-06-06 &middot; 2.356 likes &middot; 116 comments"><span class="pl-date">2025-06-06</span><span class="pl-eng">2.472</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">07</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a>
+          <div class="ic-meta">13 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">1.651</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">1.527</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">124</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">127</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">117</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DSIYA6-jX7W" target="_blank" title="2025-12-11 &middot; 268 likes &middot; 16 comments"><span class="pl-date">2025-12-11</span><span class="pl-eng">284</span></a><a class="post-link" href="https://www.instagram.com/p/DRp5oAhDShF" target="_blank" title="2025-11-29 &middot; 138 likes &middot; 41 comments"><span class="pl-date">2025-11-29</span><span class="pl-eng">179</span></a><a class="post-link" href="https://www.instagram.com/p/DU3RHL3DX84" target="_blank" title="2026-02-17 &middot; 172 likes &middot; 2 comments"><span class="pl-date">2026-02-17</span><span class="pl-eng">174</span></a><a class="post-link" href="https://www.instagram.com/p/DR7GBNPjVW_" target="_blank" title="2025-12-06 &middot; 145 likes &middot; 6 comments"><span class="pl-date">2025-12-06</span><span class="pl-eng">151</span></a><a class="post-link" href="https://www.instagram.com/p/DVCFjWUjXzp" target="_blank" title="2026-02-21 &middot; 118 likes &middot; 10 comments"><span class="pl-date">2026-02-21</span><span class="pl-eng">128</span></a><a class="post-link" href="https://www.instagram.com/p/DR28G7EEhhd" target="_blank" title="2025-12-04 &middot; 114 likes &middot; 10 comments"><span class="pl-date">2025-12-04</span><span class="pl-eng">124</span></a><a class="post-link" href="https://www.instagram.com/p/DUqueLtDgpV" target="_blank" title="2026-02-12 &middot; 104 likes &middot; 2 comments"><span class="pl-date">2026-02-12</span><span class="pl-eng">106</span></a><a class="post-link" href="https://www.instagram.com/p/DT5RmzfDc0E" target="_blank" title="2026-01-24 &middot; 88 likes &middot; 7 comments"><span class="pl-date">2026-01-24</span><span class="pl-eng">95</span></a><a class="post-link" href="https://www.instagram.com/p/DUG4-l8knBR" target="_blank" title="2026-01-29 &middot; 84 likes &middot; 9 comments"><span class="pl-date">2026-01-29</span><span class="pl-eng">93</span></a><a class="post-link" href="https://www.instagram.com/p/DWwfvHjjnpn" target="_blank" title="2026-04-05 &middot; 81 likes &middot; 10 comments"><span class="pl-date">2026-04-05</span><span class="pl-eng">91</span></a><a class="post-link" href="https://www.instagram.com/p/DYIdmUhh8Cg" target="_blank" title="2026-05-09 &middot; 80 likes &middot; 0 comments"><span class="pl-date">2026-05-09</span><span class="pl-eng">80</span></a><a class="post-link" href="https://www.instagram.com/p/DXII0CoDt84" target="_blank" title="2026-04-14 &middot; 70 likes &middot; 7 comments"><span class="pl-date">2026-04-14</span><span class="pl-eng">77</span></a><a class="post-link" href="https://www.instagram.com/p/DSSwjKZDgNB" target="_blank" title="2025-12-15 &middot; 65 likes &middot; 4 comments"><span class="pl-date">2025-12-15</span><span class="pl-eng">69</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">08</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/otaldomarques/" target="_blank">@otaldomarques</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">1.169</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">1.153</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">16</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">1.169</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">1.153</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DS2eafuEZkd" target="_blank" title="2025-12-29 &middot; 1.153 likes &middot; 16 comments"><span class="pl-date">2025-12-29</span><span class="pl-eng">1.169</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">09</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/comendoporsaopaulo/" target="_blank">@comendoporsaopaulo</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">1.126</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">1.098</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">28</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">1.126</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">1.098</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DQr_W6Rkg9_" target="_blank" title="2025-11-05 &middot; 1.098 likes &middot; 28 comments"><span class="pl-date">2025-11-05</span><span class="pl-eng">1.126</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">10</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/bora.vivee/" target="_blank">@bora.vivee</a>
+          <div class="ic-meta">4 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">1.077</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">1.004</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">73</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">269</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">251</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DRQIp5kkdt9" target="_blank" title="2025-11-19 &middot; 323 likes &middot; 27 comments"><span class="pl-date">2025-11-19</span><span class="pl-eng">350</span></a><a class="post-link" href="https://www.instagram.com/p/DYNnBxAxHQf" target="_blank" title="2026-05-11 &middot; 276 likes &middot; 29 comments"><span class="pl-date">2026-05-11</span><span class="pl-eng">305</span></a><a class="post-link" href="https://www.instagram.com/p/DR93fqIkZqB" target="_blank" title="2025-12-07 &middot; 225 likes &middot; 9 comments"><span class="pl-date">2025-12-07</span><span class="pl-eng">234</span></a><a class="post-link" href="https://www.instagram.com/p/DSde07VkWRr" target="_blank" title="2025-12-19 &middot; 180 likes &middot; 8 comments"><span class="pl-date">2025-12-19</span><span class="pl-eng">188</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">11</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/naluagridoce/" target="_blank">@naluagridoce</a>
+          <div class="ic-meta">2 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">1.025</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">970</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">55</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">512</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">485</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DRDW1etDhgr" target="_blank" title="2025-11-14 &middot; 752 likes &middot; 33 comments"><span class="pl-date">2025-11-14</span><span class="pl-eng">785</span></a><a class="post-link" href="https://www.instagram.com/p/DQCyaxijpl-" target="_blank" title="2025-10-20 &middot; 218 likes &middot; 22 comments"><span class="pl-date">2025-10-20</span><span class="pl-eng">240</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">12</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/letibusatta/" target="_blank">@letibusatta</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">973</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">940</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">33</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">973</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">940</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DYX5an6Oh67" target="_blank" title="2026-05-15 &middot; 940 likes &middot; 33 comments"><span class="pl-date">2026-05-15</span><span class="pl-eng">973</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">13</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/seraqvaleoficial/" target="_blank">@seraqvaleoficial</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">607</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">565</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">42</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">607</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">565</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DRiF_e_Aess" target="_blank" title="2025-11-26 &middot; 565 likes &middot; 42 comments"><span class="pl-date">2025-11-26</span><span class="pl-eng">607</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">14</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/zuluzera_/" target="_blank">@zuluzera_</a>
+          <div class="ic-meta">3 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">466</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">411</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">55</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">155</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">137</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DLFZQomuZ73" target="_blank" title="2025-06-19 &middot; 173 likes &middot; 12 comments"><span class="pl-date">2025-06-19</span><span class="pl-eng">185</span></a><a class="post-link" href="https://www.instagram.com/p/DL5YNmxviS3" target="_blank" title="2025-07-09 &middot; 131 likes &middot; 37 comments"><span class="pl-date">2025-07-09</span><span class="pl-eng">168</span></a><a class="post-link" href="https://www.instagram.com/p/DMOSyIsSzCx" target="_blank" title="2025-07-17 &middot; 107 likes &middot; 6 comments"><span class="pl-date">2025-07-17</span><span class="pl-eng">113</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">15</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/acasadaclaraboia/" target="_blank">@acasadaclaraboia</a>
+          <div class="ic-meta">2 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">459</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">413</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">46</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">230</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">206</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DPborMEEape" target="_blank" title="2025-10-05 &middot; 272 likes &middot; 28 comments"><span class="pl-date">2025-10-05</span><span class="pl-eng">300</span></a><a class="post-link" href="https://www.instagram.com/p/DPFCJu5ARMA" target="_blank" title="2025-09-26 &middot; 141 likes &middot; 18 comments"><span class="pl-date">2025-09-26</span><span class="pl-eng">159</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">16</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/bebawewi/" target="_blank">@bebawewi</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">354</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">348</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">6</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">354</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">348</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DYfQhT-A5im" target="_blank" title="2026-05-18 &middot; 348 likes &middot; 6 comments"><span class="pl-date">2026-05-18</span><span class="pl-eng">354</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">17</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/laerciozulu_/" target="_blank">@laerciozulu_</a>
+          <div class="ic-meta">2 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">353</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">304</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">49</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">176</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">152</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DLFZQomuZ73" target="_blank" title="2025-06-19 &middot; 173 likes &middot; 12 comments"><span class="pl-date">2025-06-19</span><span class="pl-eng">185</span></a><a class="post-link" href="https://www.instagram.com/p/DL5YNmxviS3" target="_blank" title="2025-07-09 &middot; 131 likes &middot; 37 comments"><span class="pl-date">2025-07-09</span><span class="pl-eng">168</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">18</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/festalaemcasa/" target="_blank">@festalaemcasa</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">350</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">343</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">7</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">350</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">343</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DRmwo2xgJtQ" target="_blank" title="2025-11-28 &middot; 343 likes &middot; 7 comments"><span class="pl-date">2025-11-28</span><span class="pl-eng">350</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">19</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/luabmelloo/" target="_blank">@luabmelloo</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">215</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">182</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">33</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">215</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">182</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DTV2g1wjwej" target="_blank" title="2026-01-10 &middot; 182 likes &middot; 33 comments"><span class="pl-date">2026-01-10</span><span class="pl-eng">215</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">20</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/caroldalmo/" target="_blank">@caroldalmo</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">177</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">160</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">17</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">177</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">160</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DS3RlfTj3ka" target="_blank" title="2025-12-29 &middot; 160 likes &middot; 17 comments"><span class="pl-date">2025-12-29</span><span class="pl-eng">177</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">21</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/saoconradobar/" target="_blank">@saoconradobar</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">168</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">131</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">37</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">168</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">131</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DL5YNmxviS3" target="_blank" title="2025-07-09 &middot; 131 likes &middot; 37 comments"><span class="pl-date">2025-07-09</span><span class="pl-eng">168</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">22</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/mixologynews/" target="_blank">@mixologynews</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">168</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">131</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">37</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">168</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">131</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DL5YNmxviS3" target="_blank" title="2025-07-09 &middot; 131 likes &middot; 37 comments"><span class="pl-date">2025-07-09</span><span class="pl-eng">168</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">23</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/brendhamoreirar/" target="_blank">@brendhamoreirar</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">130</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">124</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">6</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">130</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">124</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DXSFCMZgepE" target="_blank" title="2026-04-18 &middot; 124 likes &middot; 6 comments"><span class="pl-date">2026-04-18</span><span class="pl-eng">130</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">24</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/mateverdego/" target="_blank">@mateverdego</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">130</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">124</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">6</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">130</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">124</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DXSFCMZgepE" target="_blank" title="2026-04-18 &middot; 124 likes &middot; 6 comments"><span class="pl-date">2026-04-18</span><span class="pl-eng">130</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">25</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/mateverdeechapadao/" target="_blank">@mateverdeechapadao</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">130</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">124</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">6</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">130</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">124</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DXSFCMZgepE" target="_blank" title="2026-04-18 &middot; 124 likes &middot; 6 comments"><span class="pl-date">2026-04-18</span><span class="pl-eng">130</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">26</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/mateverdemineiros/" target="_blank">@mateverdemineiros</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">130</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">124</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">6</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">130</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">124</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DXSFCMZgepE" target="_blank" title="2026-04-18 &middot; 124 likes &middot; 6 comments"><span class="pl-date">2026-04-18</span><span class="pl-eng">130</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">27</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/cafesantamonica/" target="_blank">@cafesantamonica</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">77</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">70</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">7</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">77</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">70</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DXII0CoDt84" target="_blank" title="2026-04-14 &middot; 70 likes &middot; 7 comments"><span class="pl-date">2026-04-14</span><span class="pl-eng">77</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">28</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/brunogelap/" target="_blank">@brunogelap</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">71</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">64</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">7</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">71</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">64</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DXrnH_XxvAJ" target="_blank" title="2026-04-28 &middot; 64 likes &middot; 7 comments"><span class="pl-date">2026-04-28</span><span class="pl-eng">71</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">29</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/easydrinks.us/" target="_blank">@easydrinks.us</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">59</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">52</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">7</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">59</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">52</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DOqxgThjeJh" target="_blank" title="2025-09-16 &middot; 52 likes &middot; 7 comments"><span class="pl-date">2025-09-16</span><span class="pl-eng">59</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">30</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/americasfoodandbeverageshow/" target="_blank">@americasfoodandbeverageshow</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">59</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">52</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">7</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">59</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">52</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DOqxgThjeJh" target="_blank" title="2025-09-16 &middot; 52 likes &middot; 7 comments"><span class="pl-date">2025-09-16</span><span class="pl-eng">59</span></a></div>
+    </article>
+    
+    <article class="influencer-card">
+      <header class="ic-head">
+        <div class="ic-rank">31</div>
+        <div class="ic-id">
+          <a class="ic-handle" href="https://www.instagram.com/camillamalaquias/" target="_blank">@camillamalaquias</a>
+          <div class="ic-meta">1 post(s) em colaboracao</div>
+        </div>
+        <div class="ic-headline">
+          <div class="ic-headline-value">10</div>
+          <div class="ic-headline-label">Engajamento Total</div>
+        </div>
+      </header>
+      <div class="ic-metrics">
+        <div class="ic-metric">
+          <div class="ic-metric-label">Likes</div>
+          <div class="ic-metric-value">3</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Comments</div>
+          <div class="ic-metric-value">7</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media / post</div>
+          <div class="ic-metric-value">10</div>
+        </div>
+        <div class="ic-metric">
+          <div class="ic-metric-label">Media de likes</div>
+          <div class="ic-metric-value">3</div>
+        </div>
+      </div>
+      <div class="ic-posts-title">Posts da colaboracao</div>
+      <div class="ic-posts"><a class="post-link" href="https://www.instagram.com/p/DMVizADR3-E" target="_blank" title="2025-07-20 &middot; 3 likes &middot; 7 comments"><span class="pl-date">2025-07-20</span><span class="pl-eng">10</span></a></div>
+    </article>
+    
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">03 &mdash; Catalogo de Posts</div>
+      <h2 class="section-title">Todas as Colaboracoes</h2>
+      <p class="section-desc">Listagem completa dos 48 posts em colaboracao, ordenados por engajamento. Use a busca para filtrar por influencer, data ou texto. A intensidade da coluna de engajamento indica o desempenho relativo.</p>
+    </div>
+    <div class="featured-table">
+      <div class="table-meta">
+        <input type="text" id="searchInput" placeholder="Filtrar por influencer, caption, data..." onkeyup="filterTable()">
+        <span><span class="legend-dot" style="background:rgba(15,41,66,0.04);"></span>menor engajamento</span>
+        <span><span class="legend-dot" style="background:rgba(15,41,66,0.34);"></span>maior engajamento</span>
+        <span class="row-count" id="counter">48 posts</span>
+      </div>
+      <div style="overflow-x:auto;">
+      <table id="postsTable">
+        <thead>
+          <tr>
+            <th onclick="sortTable(0,'num')" class="num">#<span class="arrow"></span></th>
+            <th onclick="sortTable(1,'str')">Influencer(s)<span class="arrow"></span></th>
+            <th onclick="sortTable(2,'str')" class="num">Data<span class="arrow"></span></th>
+            <th onclick="sortTable(3,'num')" class="num">Likes<span class="arrow"></span></th>
+            <th onclick="sortTable(4,'num')" class="num">Comments<span class="arrow"></span></th>
+            <th onclick="sortTable(5,'num')" class="num">Engajamento<span class="arrow"></span></th>
+            <th>Caption</th>
+            <th class="num">Post</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="num idx">01</td>
+          <td class="inf"><a href="https://www.instagram.com/casa.loft320/" target="_blank">@casa.loft320</a></td>
+          <td class="num">2025-12-05</td>
+          <td class="num">30.597</td>
+          <td class="num">509</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.34);">31.106</td>
+          <td class="cap" title="Hoje surpreendi a Tami com um drink de frutas vermelhas super fácil de fazer.  Usei um sachê com pedaços de frutas vermelhas (morango, amora e mirtilo) e a espuma de morango da @easydrinks.oficial   Nós amamos, porque é um jeito simples de fazer drink, muito mais rápido e saboroso com frutas de verdade.  Receita - Fruits &amp; Tonic Frutas Vermelhas  Ingredientes: Easy Drinks Frutas Vermelhas 50 ml de Gin Água Tônica Gelo  Modo de Preparo: 1.  Encha a taça com cubos de gelo 2.  Coloque 50ml de Gin  3.  Use a metade do conteúdo de um sachê de Easy Drinks Frutas Vermelhas 4.  Complete o copo com a água tônica 5.  Mexa tudo com a colher bailarina até ficar bem gelado  6.  Finalize com a espuma Easy Drinks de Morango  Curtiu a dica? Comenta aqui se já conhecia. Beijos.  #drink #easydrinks #publi  ______________________ A venda e o consumo de bebida alcoólica são proibidos para menores. Beba com moderação.">Hoje surpreendi a Tami com um drink de frutas vermelhas super fácil de fazer.  Usei um sachê com pedaços de frutas vermelhas (mora&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DR5Qw9vEfYq" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">02</td>
+          <td class="inf"><a href="https://www.instagram.com/patibomm/" target="_blank">@patibomm</a></td>
+          <td class="num">2025-10-16</td>
+          <td class="num">4.095</td>
+          <td class="num">51</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.113);">4.146</td>
+          <td class="cap" title="Que drink hein! Esperava muito e entregou mais ainda!  Usei: - 1 sachê de frutas vermelhas da Easy Drinks; - 15ml de suco de limão siciliano; - 30ml de vodka; - muito gelo; - espumante (por ser moscatel, demi sec ou brut. O meu era rose moscatel); - finalizei com espuma de grapefruit e hibisco da Easy Drinks.  Essa combinação ficou tudo! 🤌🏼">Que drink hein! Esperava muito e entregou mais ainda!  Usei: - 1 sachê de frutas vermelhas da Easy Drinks; - 15ml de suco de limão&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DP41n11DGMF" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">03</td>
+          <td class="inf"><a href="https://www.instagram.com/luizalea/" target="_blank">@luizalea</a></td>
+          <td class="num">2026-02-27</td>
+          <td class="num">2.747</td>
+          <td class="num">17</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.095);">2.764</td>
+          <td class="cap" title="bora receber os amigos em casa com @easydrinks.oficial?   *beba com moderação*   publi">bora receber os amigos em casa com @easydrinks.oficial?   *beba com moderação*   publi</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DVRASZpEbVU" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">04</td>
+          <td class="inf"><a href="https://www.instagram.com/vitoh.noia/" target="_blank">@vitoh.noia</a></td>
+          <td class="num">2026-02-14</td>
+          <td class="num">2.534</td>
+          <td class="num">42</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.092);">2.576</td>
+          <td class="cap" title="Bloquinho dos que não bebem bagunça no carnaval, quem ta on??🎉 12 drinks (@easydrinks.oficial ) Uma mochila. Zero desculpas pra beber mal.  O cupom ainda deixa mais gostoso 😏🍸VITOH10 para ter 10% de desconto em todo o site  #carnaval #drinks #publi #publicidade">Bloquinho dos que não bebem bagunça no carnaval, quem ta on??🎉 12 drinks (@easydrinks.oficial ) Uma mochila. Zero desculpas pra be&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DUwB5KPgay2" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">05</td>
+          <td class="inf"><a href="https://www.instagram.com/thaigoconsani/" target="_blank">@thaigoconsani</a>, <a href="https://www.instagram.com/gabdomingues/" target="_blank">@gabdomingues</a></td>
+          <td class="num">2025-06-06</td>
+          <td class="num">2.356</td>
+          <td class="num">116</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.091);">2.472</td>
+          <td class="cap" title="Tudo começa na com uma boa preliminar né?!❤️‍🔥  Antes de qualquer coisa, @easydrinks.oficial bem gelado já esquenta o clima… Misturas prontas para transformar seu drink - e a sua noite! 🍹   #publidathaigoegab">Tudo começa na com uma boa preliminar né?!❤️‍🔥  Antes de qualquer coisa, @easydrinks.oficial bem gelado já esquenta o clima… Mistu&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DKkvXFaPyea" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">06</td>
+          <td class="inf"><a href="https://www.instagram.com/vitoh.noia/" target="_blank">@vitoh.noia</a></td>
+          <td class="num">2025-12-16</td>
+          <td class="num">1.631</td>
+          <td class="num">21</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.078);">1.652</td>
+          <td class="cap" title="Drinks que se preparam sozinhos pra esse final de ano? Praticamente isso rs, a ideia mais fácil e bonita pras festas 🍹✨  Você pode até deixar tudo na bancada e cada convidado monta o seu, qualquer um consegue montar esses drinks! Obrigado por isso @easydrinks.oficial   E tem desconto de 10% no site usando o cupom VITOH10, eu de você não perderia a chance...  Não coube tudo em um vídeo só então os próximos dois solto já já!  #publicidade Beba com moderação. Não compartilhe com menores de 18 anos.  #bartender #drinks #drinksemcasa #coquetelaria #drink #receitadedrink #drinksdobrasil #drinkemcasa #publi #drinkclassico">Drinks que se preparam sozinhos pra esse final de ano? Praticamente isso rs, a ideia mais fácil e bonita pras festas 🍹✨  Você pode&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DSVyiP_gX4F" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">07</td>
+          <td class="inf"><a href="https://www.instagram.com/otaldomarques/" target="_blank">@otaldomarques</a></td>
+          <td class="num">2025-12-29</td>
+          <td class="num">1.153</td>
+          <td class="num">16</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.07);">1.169</td>
+          <td class="cap" title="Eu sei que no fim de ano agora a gente entra numa correria danada e acaba esquecendo de se organizar pra fazer as coisas pros drinks das festas, né? Se você quiser praticidade, dá pra contar com a @easydrinks.oficial e não se preocupar! Um drink pronto em segundos? Fácil.  #publicidade">Eu sei que no fim de ano agora a gente entra numa correria danada e acaba esquecendo de se organizar pra fazer as coisas pros drin&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DS2eafuEZkd" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">08</td>
+          <td class="inf"><a href="https://www.instagram.com/comendoporsaopaulo/" target="_blank">@comendoporsaopaulo</a></td>
+          <td class="num">2025-11-05</td>
+          <td class="num">1.098</td>
+          <td class="num">28</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.069);">1.126</td>
+          <td class="cap" title="final de semana com @easydrinks.oficial não poderia ser melhor ♡   eles tem mixers prontos (misturas líquidas) para preparar coquetéis de forma rápida e prática — além disso, somos apaixonados pelas espumas e syrups também. tudo sempre com muita qualidade!  ideais para:  - facilitar o preparo de drinks em casa ou em eventos. - garantir padronização de sabor (sem erro de medida). - tornar o processo rápido e prático, especialmente para quem não tem experiência em coquetelaria.  já conheciam a marca? :)  #dicas #saopaulo #easydrinks #coquetelaria">final de semana com @easydrinks.oficial não poderia ser melhor ♡   eles tem mixers prontos (misturas líquidas) para preparar coque&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DQr_W6Rkg9_" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">09</td>
+          <td class="inf"><a href="https://www.instagram.com/vitoh.noia/" target="_blank">@vitoh.noia</a></td>
+          <td class="num">2026-01-11</td>
+          <td class="num">1.008</td>
+          <td class="num">10</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.067);">1.018</td>
+          <td class="cap" title="Saiu a parte 2 🎉 Caipirinha fácil + Cosmopolitan com glitter! ✨✨  Tudo fica bem mais gostoso com um bom drink! Todos feitos com @easydrinks.oficial !  E tem desconto de 10% no site usando o cupom VITOH10. Se pedir logo ainda dá pra usar nas suas festas também!!  #publicidade Beba com moderação. Não compartilhe com menores de 18 anos  #Caipirinha #cosmopolitan #drinks #bartender  ⠀">Saiu a parte 2 🎉 Caipirinha fácil + Cosmopolitan com glitter! ✨✨  Tudo fica bem mais gostoso com um bom drink! Todos feitos com @e&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DTYzq76gZcf" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">10</td>
+          <td class="inf"><a href="https://www.instagram.com/vitoh.noia/" target="_blank">@vitoh.noia</a></td>
+          <td class="num">2025-11-23</td>
+          <td class="num">941</td>
+          <td class="num">53</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.067);">994</td>
+          <td class="cap" title="Quem será que mandou melhor no Drink Surpresa? 👀🍹  Um pouco de competição no clima da EasyFriday e sorteamos tudo: base, fruta e até o método de preparo 😅 Mas graças a  @easydrinks.oficial, até quando é improviso o drink saiu perfeito 💚 ⠀ 👉 Tá rolando 10% OFF no site todo, não precisa de cupom, o desconto já está em cada produto!!! ⠀ #publicidade Beba com moderação. Não compartilhe com menores de 18 anos.  #bartender #drinks #drinksemcasa #coquetelaria #drink #receitadedrink #drinksdobrasil #drinkemcasa #drinksdobrasil #publi">Quem será que mandou melhor no Drink Surpresa? 👀🍹  Um pouco de competição no clima da EasyFriday e sorteamos tudo: base, fruta e a&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DRai1ufAeG8" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">11</td>
+          <td class="inf"><a href="https://www.instagram.com/letibusatta/" target="_blank">@letibusatta</a></td>
+          <td class="num">2026-05-15</td>
+          <td class="num">940</td>
+          <td class="num">33</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.067);">973</td>
+          <td class="cap" title="Eu DUVIDO você já ter feito uma caipifruta assim em casa 👀🍹  O segredo? Fruta de verdade, nada de pó ou xarope! E o melhor é a praticidade, é só colocar no copo, seguir o preparo e pronto. Em segundos você tem um drink lindo e MUITO saboroso 🤌🏻  Ah, e dá pra fazer com ou sem álcool, então todo mundo pode aproveitar 💛  Praticidade + sabor de verdade = não fico mais sem aqui em casa!  •p ubli">Eu DUVIDO você já ter feito uma caipifruta assim em casa 👀🍹  O segredo? Fruta de verdade, nada de pó ou xarope! E o melhor é a pra&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DYX5an6Oh67" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">12</td>
+          <td class="inf"><a href="https://www.instagram.com/patibomm/" target="_blank">@patibomm</a></td>
+          <td class="num">2025-12-17</td>
+          <td class="num">798</td>
+          <td class="num">12</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.063);">810</td>
+          <td class="cap" title="Drink prático, rápido e gostoso pra fazer nas festas de final de ano ✨  Por aqui o que me salva é a @easydrinks.oficial e tenho cupom no site pra vocês 🏷️PATI10  Para o drink você só precisa de: - muito gelo; - 50ml de vodka; - 20ml xarope de maçã verde da Easy Drinks; - Água com gás pra completar; - Hortelã e maçã para decorar.  Esse xarope de maçã verde me ganhou hein, é docinho mas azedinho ao mesmo tempo 🤌🏼🤌🏼 SURREAL!  Façam aí e depois nos contem o que acharam!  #EasyDrinks publdapati">Drink prático, rápido e gostoso pra fazer nas festas de final de ano ✨  Por aqui o que me salva é a @easydrinks.oficial e tenho cu&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DSYHO0-j6Z3" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">13</td>
+          <td class="inf"><a href="https://www.instagram.com/naluagridoce/" target="_blank">@naluagridoce</a></td>
+          <td class="num">2025-11-14</td>
+          <td class="num">752</td>
+          <td class="num">33</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.063);">785</td>
+          <td class="cap" title="tô muito apaixonada nessa combinação! 🤍  e é aquilo, o drink sem álcool tem seu valor mas tbm ta liberado colocar uma dose de vodka :)))   lichia e espuma são da @easydrinks.oficial 💫">tô muito apaixonada nessa combinação! 🤍  e é aquilo, o drink sem álcool tem seu valor mas tbm ta liberado colocar uma dose de vodk&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DRDW1etDhgr" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">14</td>
+          <td class="inf"><a href="https://www.instagram.com/seraqvaleoficial/" target="_blank">@seraqvaleoficial</a></td>
+          <td class="num">2025-11-26</td>
+          <td class="num">565</td>
+          <td class="num">42</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.059);">607</td>
+          <td class="cap" title="EASY DRINKS.   O site está em EASY FRIDAY tudo com 10% off,  corre aproveitar e garantir seus drinks para festas de final do ano 🥰.  #easy #easyfriday #drinks #novo #drink">EASY DRINKS.   O site está em EASY FRIDAY tudo com 10% off,  corre aproveitar e garantir seus drinks para festas de final do ano 🥰&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DRiF_e_Aess" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">15</td>
+          <td class="inf"><a href="https://www.instagram.com/patibomm/" target="_blank">@patibomm</a></td>
+          <td class="num">2025-12-27</td>
+          <td class="num">556</td>
+          <td class="num">11</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.058);">567</td>
+          <td class="cap" title="Que eu amo um bom drink vocês já sabem né?! E drink sour tem meu coração tbm 🤌🏼 principalmente esse da @easydrinks.oficial que é super prático!  Antes de tudo, cupom PATI10 no site da Easy Drinks 🤗  Essa base de mixer sour é ótimo para fazer whisky sour, pisco sour, amarelo sour… e fiz duas opções para compartilhar com vocês!  Whisky sour: - 50ml de whisky; - 50ml de água; - 1 sachê de mixer sour da Easy Drinks; - Muito gelo sempre.  Pisco sour: - 50ml de pisco; - 50ml de água; - 1 sachê de mixer sour da Easy Drinks; - Muito gelo sempre.  Segue o passo a passo do vídeo que vai ser sucesso!   #mixersour #EasyDrinks publdapati">Que eu amo um bom drink vocês já sabem né?! E drink sour tem meu coração tbm 🤌🏼 principalmente esse da @easydrinks.oficial que é s&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DSyAON2D-te" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">16</td>
+          <td class="inf"><a href="https://www.instagram.com/patibomm/" target="_blank">@patibomm</a></td>
+          <td class="num">2026-02-03</td>
+          <td class="num">528</td>
+          <td class="num">22</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.058);">550</td>
+          <td class="cap" title="Não sabia que eu gostava tando de lichia até usar os sachês da @easydrinks.oficial 🤌🏼🤌🏼 E é com fruta DE verdade tá?!   Quem vê pensa que foi combinado, mas hoje quem escolhe o drink foi ele 😍  Ah, cupom na @easydrinks.oficial pra vocês aproveitarem 🏷️PATI10  Caipirinha de lichia com espuma de limão siciliano   - 1 sachê de frutas de lichia da Easy; - 50ml de cachaça; - muito gelo sempre; - espuma de limão siciliano da Easy.  Ficou incrível! Façam aí que vocês vão amar!   #easydrinks #caipirinhadelichia publdapati">Não sabia que eu gostava tando de lichia até usar os sachês da @easydrinks.oficial 🤌🏼🤌🏼 E é com fruta DE verdade tá?!   Quem vê pe&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DUTHdI8DYK9" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">17</td>
+          <td class="inf"><a href="https://www.instagram.com/patibomm/" target="_blank">@patibomm</a></td>
+          <td class="num">2025-11-28</td>
+          <td class="num">464</td>
+          <td class="num">9</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.056);">473</td>
+          <td class="cap" title="Corre aproveitar o último dia da Easy Friday!  A maior Black Friday da @easydrinks.oficial 💥  Sou suspeita pra falar, mas eu amo todos os produtos e já aproveitei pra renovar o estoque pro verão e já fiz um drink pra compartilhar com vocês!  Gin &amp; Tônica a la Pati com frutas tropicais: - 50ml de gin; - 1 sachê de frutas tropicais da Easy Drinks; - muito gelo sempre; - tônica pra completar; - espuma de limão siciliano da Easy Drinks.   Façam aí e aproveitem a Easy Friday! Os descontos já estão aplicados no site!!   #easydrinks #easyfriday publdapati">Corre aproveitar o último dia da Easy Friday!  A maior Black Friday da @easydrinks.oficial 💥  Sou suspeita pra falar, mas eu amo t&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DRmXA27DZ8g" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">18</td>
+          <td class="inf"><a href="https://www.instagram.com/bebawewi/" target="_blank">@bebawewi</a></td>
+          <td class="num">2026-05-18</td>
+          <td class="num">348</td>
+          <td class="num">6</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.053);">354</td>
+          <td class="cap" title="Em comemoração ao Dia do Drink, uma receita sem álcool para ninguém ficar de fora!  Porque o que não falta na vida são motivos para brindar💜">Em comemoração ao Dia do Drink, uma receita sem álcool para ninguém ficar de fora!  Porque o que não falta na vida são motivos par&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DYfQhT-A5im" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">19</td>
+          <td class="inf"><a href="https://www.instagram.com/festalaemcasa/" target="_blank">@festalaemcasa</a></td>
+          <td class="num">2025-11-28</td>
+          <td class="num">343</td>
+          <td class="num">7</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.053);">350</td>
+          <td class="cap" title="✨ Black Friday @easydrinks.oficial s — três receitas pra você aproveitar os 25% off hoje! ✨  Se tem uma coisa que eu amo é transformar um simples gole em um momento gostoso — e hoje é o dia perfeito pra você montar (ou renovar!) seu cantinho de drinks em casa para as festas de final de ano!  Preparei três receitinhas práticas e deliciosas usando Easy Drinks pra te inspirar a aproveitar o desconto de 25% que tá rolando no site só hoje.  Sério… com poucas misturinhas, você já deixa qualquer encontro mais especial — do jantar a dois ao happy hour com as amigas. 🍸✨  Corre no site, escolhe seus sabores favoritos e já salva esse vídeo pra repetir as receitas no próximo encontro em casa.  #easydrinks #blackfriday">✨ Black Friday @easydrinks.oficial s — três receitas pra você aproveitar os 25% off hoje! ✨  Se tem uma coisa que eu amo é transfo&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DRmwo2xgJtQ" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">20</td>
+          <td class="inf"><a href="https://www.instagram.com/bora.vivee/" target="_blank">@bora.vivee</a></td>
+          <td class="num">2025-11-19</td>
+          <td class="num">323</td>
+          <td class="num">27</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.053);">350</td>
+          <td class="cap" title="Macunaíma o clássico moderno da coquetelaria brasileira, com cachaça e Fernet Ingredientes: 45 ml de cachaça branca 25 ml de xarope de açúcar 20 ml de suco de limão 7 ml de Fernet Branca Eu finalizei com má espuma de limão siciliano que ficou uma delícia da @easydrinks.oficial  Curtiu? Já manda pra quem vai te acompanhar nesse feriado!!!">Macunaíma o clássico moderno da coquetelaria brasileira, com cachaça e Fernet Ingredientes: 45 ml de cachaça branca 25 ml de xarop&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DRQIp5kkdt9" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">21</td>
+          <td class="inf"><a href="https://www.instagram.com/bora.vivee/" target="_blank">@bora.vivee</a></td>
+          <td class="num">2026-05-11</td>
+          <td class="num">276</td>
+          <td class="num">29</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.052);">305</td>
+          <td class="cap" title="Pra que dificultar se podemos facilitar com @easydrinks.oficial !!">Pra que dificultar se podemos facilitar com @easydrinks.oficial !!</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DYNnBxAxHQf" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">22</td>
+          <td class="inf"><a href="https://www.instagram.com/acasadaclaraboia/" target="_blank">@acasadaclaraboia</a></td>
+          <td class="num">2025-10-05</td>
+          <td class="num">272</td>
+          <td class="num">28</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.052);">300</td>
+          <td class="cap" title="Que tal um drink sem álcool para aproveitar hoje?  Esse mocktail de Moscow Mule com frutas vermelhas da @easydrinks.oficial é a prova que dá certo ata brindar sem precisar de álcool. 🍓🥂  Quando fizer me marca?   Bjô! ••• #mocktail #easydrinks #acasadaclarabóia #receitafácil #rotinacriativa #parceria">Que tal um drink sem álcool para aproveitar hoje?  Esse mocktail de Moscow Mule com frutas vermelhas da @easydrinks.oficial é a pr&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DPborMEEape" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">23</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2025-12-11</td>
+          <td class="num">268</td>
+          <td class="num">16</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.051);">284</td>
+          <td class="cap" title="Criei meu primeiro drink autoral! ✨️  Drinks pra passar o fim do ano sem ressaca - Dia 4! (Pra ver os 3 primeiros, volte alguns posts!)  E já vou contar pra vocês como fazer!  Quando eu vi esse xarope de limão siciliano da @easydrinks.oficial eu só conseguia pensar na Costa Amalfitana, na Itália. Por isso chamei ele de Amalfi! 🫒 Tão difícil de fazer, que até que não sabe nem fritar um ovo vai conseguir!  Ingredientes: - uva verde sem semente - folhas de manjericão fresco - xarope de limão siciliano @easydrinks.oficial 🍋  - soda de limão   Usei um copo de whisky pra servir, passando a bordinha do copo no xarope de limão e depois no açúcar demerara, pra dar um charminho e deixar o gole ainda mais delicioso!   Continuando nossa série de drinks zero álcool pro fim do ano, esse aqui é meu orgulho ✨️  Será que eu crio mais drinks autorais até o fim do ano? 👀">Criei meu primeiro drink autoral! ✨️  Drinks pra passar o fim do ano sem ressaca - Dia 4! (Pra ver os 3 primeiros, volte alguns po&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DSIYA6-jX7W" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">24</td>
+          <td class="inf"><a href="https://www.instagram.com/naluagridoce/" target="_blank">@naluagridoce</a></td>
+          <td class="num">2025-10-20</td>
+          <td class="num">218</td>
+          <td class="num">22</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.05);">240</td>
+          <td class="cap" title="matcha com morango não tem erro! 🍓 dessa vez numa versão mais refrescante e obvio que muuuuito boa ;)   você só precisa de:  - água tônica - matcha - gelo  - espuma de morango @easydrinks.oficial  (essa espuma é perfeita.)">matcha com morango não tem erro! 🍓 dessa vez numa versão mais refrescante e obvio que muuuuito boa ;)   você só precisa de:  - águ&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DQCyaxijpl-" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">25</td>
+          <td class="inf"><a href="https://www.instagram.com/bora.vivee/" target="_blank">@bora.vivee</a></td>
+          <td class="num">2025-12-07</td>
+          <td class="num">225</td>
+          <td class="num">9</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.05);">234</td>
+          <td class="cap" title="Que tal fazer drinks deliciosos e com a maior praticidade, sem ter que se preocupar com ingredientes e misturas? Com a @easydrinks.oficial o seu bar de casa fica completo !! Preparados de drinks clássicos como Cosmopolitan, Penicilin e moscow mule Além de espumas e frutas de verdade para seus drinks! Entre no site e compre para o final do ano!! Você vai ver como são deliciosos!!">Que tal fazer drinks deliciosos e com a maior praticidade, sem ter que se preocupar com ingredientes e misturas? Com a @easydrinks&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DR93fqIkZqB" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">26</td>
+          <td class="inf"><a href="https://www.instagram.com/luabmelloo/" target="_blank">@luabmelloo</a></td>
+          <td class="num">2026-01-10</td>
+          <td class="num">182</td>
+          <td class="num">33</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.049);">215</td>
+          <td class="cap" title="Meu drink favorito da vida simplificado graças a @easydrinks.oficial ❤️">Meu drink favorito da vida simplificado graças a @easydrinks.oficial ❤️</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DTV2g1wjwej" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">27</td>
+          <td class="inf"><a href="https://www.instagram.com/bora.vivee/" target="_blank">@bora.vivee</a></td>
+          <td class="num">2025-12-19</td>
+          <td class="num">180</td>
+          <td class="num">8</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.048);">188</td>
+          <td class="cap" title="Bora fazer um drink delicioso com ou sem álcool com a @easydrinks.oficial">Bora fazer um drink delicioso com ou sem álcool com a @easydrinks.oficial</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DSde07VkWRr" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">28</td>
+          <td class="inf"><a href="https://www.instagram.com/laerciozulu_/" target="_blank">@laerciozulu_</a>, <a href="https://www.instagram.com/zuluzera_/" target="_blank">@zuluzera_</a></td>
+          <td class="num">2025-06-19</td>
+          <td class="num">173</td>
+          <td class="num">12</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.048);">185</td>
+          <td class="cap" title="BORA MEU POVO!  Está chegando ao fim das inscrições para o #banzeirochallenge25 e vou deixar pra vcs aqui o passo a passo de como fazer um #banzeiro perfeito 😌 E como já indiquei antes, se vc não quer ter trabalho com produção de ingredientes mais trabalhosos em sua casa, se joga na espuma pronta da @easydrinks.oficial que tem uma espuma de GENGIBRE que super recomendo.  Aproveita que hoje é feriado e capricha no banzeiro pra sua cremosa ❤️‍🔥😮‍💨  Go Zulu goo!  🎥 @p2wfotoevideo">BORA MEU POVO!  Está chegando ao fim das inscrições para o #banzeirochallenge25 e vou deixar pra vcs aqui o passo a passo de como &hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DLFZQomuZ73" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">29</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2025-11-29</td>
+          <td class="num">138</td>
+          <td class="num">41</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.048);">179</td>
+          <td class="cap" title="Unboxing delicioso por aqui! 💛  Vocês já conhecem minha prima @easydrinks.oficial ? Uma marca que chegou pra simplificar a vida de quem ama preparar bons drinks (com ou sem álcool!) sem complicação. Já vem tudo porcionado, embalado, pensado e cheio de amor pra dar! 🍹  Pra celebrar esse date de primas, eu fiz um Moscow Mule sem álcool dos deuses! Cremoso, refrescante e perfeito pra brindar em todos os momentos (inclusive na confra da firma, pra não passar vergonha, hein!) ✨️  E esse é o primeiro de uma série com 10 drinks sem álcool que a gente preparou juntas pra você fechar o ano com muito sabor e zero ressaca!   Moscow Mule Zero Álcool: - Caneca de Moscow Mule com muito gelo - Preparo Moscow Mule @easydrinks.oficial  - Água com gás  - Espuma Moscow Mule @easydrinks.oficial (que dá pra comer pura de tão deliciosa, eu juro!) - Folhinhas de hortelã ou manjericão   Já experimentou essa versão sem álcool? É uma das melhores coisas que eu já tomei!  E ai? Quem vem com a gente nesse fim de ano delicioso? 🍸">Unboxing delicioso por aqui! 💛  Vocês já conhecem minha prima @easydrinks.oficial ? Uma marca que chegou pra simplificar a vida de&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DRp5oAhDShF" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">30</td>
+          <td class="inf"><a href="https://www.instagram.com/caroldalmo/" target="_blank">@caroldalmo</a></td>
+          <td class="num">2025-12-29</td>
+          <td class="num">160</td>
+          <td class="num">17</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.048);">177</td>
+          <td class="cap" title="Brindar o novo ano não precisa ser complicado 🍸  Esse drink da Prosperidade é super fácil de fazer e cheio de significado — porque celebrar é sobre estar junto e criar bons momentos.  Com @easydrinks.oficial fazer bons drinks em casa fica prático, rápido e sem erro — do jeito que você preferir!  #publicidade | Beba com moderação. Não compartilhe com menores de 18 anos.">Brindar o novo ano não precisa ser complicado 🍸  Esse drink da Prosperidade é super fácil de fazer e cheio de significado — porque&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DS3RlfTj3ka" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">31</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2026-02-17</td>
+          <td class="num">172</td>
+          <td class="num">2</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.048);">174</td>
+          <td class="cap" title="Sem querer fiz um Spritz bicolor delicioso pro carnaval com a @easydrinks.oficial ✨️  Recebi uma visita inesperada esses dias em casa, e sem ter nada pra servir, abri minha gaveta da banguncinha e encontrei os sachês de especiarias vermelhas da @easydrinks.oficial e o xarope de maçã verde deles, que eu também amo!  Uma garrafa de água com gás que estava na geladeira e PRONTO! 🍹  Duvido que minha visita desconfiou que eu não tava pronta pra recebe-la! Hahaha  Gostaram do improviso? Ficou a coisa mais linda! 🍒❤️">Sem querer fiz um Spritz bicolor delicioso pro carnaval com a @easydrinks.oficial ✨️  Recebi uma visita inesperada esses dias em c&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DU3RHL3DX84" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">32</td>
+          <td class="inf"><a href="https://www.instagram.com/zuluzera_/" target="_blank">@zuluzera_</a>, <a href="https://www.instagram.com/saoconradobar/" target="_blank">@saoconradobar</a>, <a href="https://www.instagram.com/mixologynews/" target="_blank">@mixologynews</a>, <a href="https://www.instagram.com/laerciozulu_/" target="_blank">@laerciozulu_</a></td>
+          <td class="num">2025-07-09</td>
+          <td class="num">131</td>
+          <td class="num">37</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.048);">168</td>
+          <td class="cap" title="Conheçam os vencedores do Banzeiro Challenge 2025!  Agradecemos a todos os participantes do desafio. Aqueles que nos enviaram vídeos incrivelmente criativos por todos os cantos do Brasil, e também aqueles que competiram presencialmente na etapa São Paulo.  Pudemos contar com a presença dos nossos embaixadores e jurados, e claro, uma plateia super animada!  Parabéns aos vencedores! E 2026 temos mais!  #BanzeiroChallenge25 #BanzeiroChallenge #BanzeiroChallenge2025 #zulubartender #SaoConradoBar #GrupoSaints">Conheçam os vencedores do Banzeiro Challenge 2025!  Agradecemos a todos os participantes do desafio. Aqueles que nos enviaram víde&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DL5YNmxviS3" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">33</td>
+          <td class="inf"><a href="https://www.instagram.com/acasadaclaraboia/" target="_blank">@acasadaclaraboia</a></td>
+          <td class="num">2025-09-26</td>
+          <td class="num">141</td>
+          <td class="num">18</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.047);">159</td>
+          <td class="cap" title="Fico tão feliz quando uma marca que sou consumidora vira parceira!   Vocês estão prontos para as receitas de drinks que estão por vir com a @easydrinks.oficial 🍸  Bjô!">Fico tão feliz quando uma marca que sou consumidora vira parceira!   Vocês estão prontos para as receitas de drinks que estão por &hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DPFCJu5ARMA" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">34</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2025-12-06</td>
+          <td class="num">145</td>
+          <td class="num">6</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.047);">151</td>
+          <td class="cap" title="Chegou o terceiro drink da nossa série: festas de fim de ano deliciosas (e zero álcool!) 🥂  A estrela de hoje é o Spritz de Frutas Vermelhas! Refrescante e borbulhante, e a cara do Natal! 🍒  Os preparos da @easydrinks.oficial tem fruta DE VERDADE! Aí não tem como resistir, né?   E eles facilitam tanto minha vida que é só abrir meu sachê, fazer um H na cozinha e voltar com um drink escandaloso, fingindo que eu sou a maior bartender de todos os tempos!  Como eu fiz: - 1 sache de frutas vermelhas @easydrinks.oficial  - gelo (por que tá calooooor!) 🥵 - água com gás pra encher nosso drink de borbulhas de amor - uma camada da espuma de morango @easydrinks.oficial 🍓  Mistura bem antes de colocar a espuma, e serve com meus palitinhos favoritos, com a maior cara de resort all inclusive 🌞  Lindo, leve e perfeito pra brindar o fim do ano! (Sem ressaca, só felicidade!)  E aí? Qual vai ser nosso próximo drink? 🍹">Chegou o terceiro drink da nossa série: festas de fim de ano deliciosas (e zero álcool!) 🥂  A estrela de hoje é o Spritz de Frutas&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DR7GBNPjVW_" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">35</td>
+          <td class="inf"><a href="https://www.instagram.com/brendhamoreirar/" target="_blank">@brendhamoreirar</a>, <a href="https://www.instagram.com/mateverdego/" target="_blank">@mateverdego</a>, <a href="https://www.instagram.com/mateverdeechapadao/" target="_blank">@mateverdeechapadao</a>, <a href="https://www.instagram.com/mateverdemineiros/" target="_blank">@mateverdemineiros</a></td>
+          <td class="num">2026-04-18</td>
+          <td class="num">124</td>
+          <td class="num">6</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.046);">130</td>
+          <td class="cap" title="Praticidade pra fazer meu drink ✨ hoje escolhi maracujá com água com gás.">Praticidade pra fazer meu drink ✨ hoje escolhi maracujá com água com gás.</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DXSFCMZgepE" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">36</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2026-02-21</td>
+          <td class="num">118</td>
+          <td class="num">10</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.046);">128</td>
+          <td class="cap" title="Você sabia que o Shirley Temple é um drink sem álcool desde sempre? 🍒✨  Criado nos anos 30 em homenagem à atriz mirim Shirley Temple, ele nasceu para que a atriz também pudesse ter algo delicioso e sofisticado para beber durante os eventos sociais que frequentava.  Anos depois, a própria Shirley confessou que sempre achou a bebida muito doce, e nunca gostou realmente dela. Mas já era tarde demais, “Shirley Temple” já se tornava um clássico, presente na maioria dos cardápios, como uma opção elegante pra quem prefere um mocktail! 🍹  Na minha versão uso o preparo de Moscow Mule @easydrinks.oficial , pra destacar ainda mais a refrescância do gengibre (que eu amo!) + ginger ale (que inclusive, é uma opção perfeita pra quem não bebe! Eu AMO quando chego em algum bar ou restaurante e tem uma @bebakiro me esperando no cardápio!) + xarope de frutas vermelhas (o da Easy é com morangos e framboesas!).   E eu acho que Shirley iria amar a minha versão, mais frutada e refrescante que a original!🍒  Se a proposta era sermos elegantes na noite, sem álcool, esse drink cumpre perfeitamente! 🥂">Você sabia que o Shirley Temple é um drink sem álcool desde sempre? 🍒✨  Criado nos anos 30 em homenagem à atriz mirim Shirley Temp&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DVCFjWUjXzp" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">37</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2025-12-04</td>
+          <td class="num">114</td>
+          <td class="num">10</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.046);">124</td>
+          <td class="cap" title="Eu e a @easydrinks.oficial chegamos com mais um drink zero álcool pra deixar as festas de fim de ano ainda mais deliciosas! ✨️  E, juro, não tem como errar!  Dessa vez fomos atrás de um drink super refrescante, pra tomar no calorzinho do Natal brasileiro! 🥵🌡E escolhemos uma Piña Colada Frozen! 🧊 Cremosa, refrescante e com o gostinho tropical do verão que a gente ama!  Como fiz: - 1 sachê de Piña Colada @easydrinks.oficial  - 1 copo bem cheio de gelo - 1/2 xicara de leite condensado - 1/2 xícara de leite de coco  Bati tudo no liquidificador até ficar bem homogeneo e cremoso ~ finalizando com o charminho que foi esse espetinho com abacaxi e cereja! 🍒  Essa receita rendeu duas taças deliciosas!  E aí? Já tinha experimentado essa versão? Se fizer, não esquece de mostrar pra gente! 🍹  #drinks #drink #drinkdenatal #Natal #xmas #easydrinks #pinacolada #frozen">Eu e a @easydrinks.oficial chegamos com mais um drink zero álcool pra deixar as festas de fim de ano ainda mais deliciosas! ✨️  E,&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DR28G7EEhhd" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">38</td>
+          <td class="inf"><a href="https://www.instagram.com/zuluzera_/" target="_blank">@zuluzera_</a></td>
+          <td class="num">2025-07-17</td>
+          <td class="num">107</td>
+          <td class="num">6</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.046);">113</td>
+          <td class="cap" title="Momentos e pessoas especiais no Banzeiro Challenge 2025!  Ainda revivendo a energia contagiante desse dia no @barsaoconrado, compartilhamos mais registros com os participantes que agitaram a competição, nossos jurados e embaixadores. Que vibe incrível.  Aguardem até as próximas ondas do Banzeiro em 2026!   #BanzeiroChallenge #LaercioZulu #Zuluzera #Mixologia #Bartender #SãoConradoBar #Pinheiros #SãoPaulo #ZuluBartender #SaoConradoBar #GrupoSaints">Momentos e pessoas especiais no Banzeiro Challenge 2025!  Ainda revivendo a energia contagiante desse dia no @barsaoconrado, compa&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DMOSyIsSzCx" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">39</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2026-02-12</td>
+          <td class="num">104</td>
+          <td class="num">2</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.046);">106</td>
+          <td class="cap" title="Mojito Virgin (sem alcool!)🍸  Quem disse que drink bom precisa de álcool?  No calor do verão e no clima do Carnaval, um mojito sem álcool cai perfeito pra refrescar e curtir sem perder o ritmo!  E lógico, com um toque de @easydrinks.oficial , sempre!  🍃Folhas frescas de hortelã 🥄Açúcar demerara (ou mascavo) 🍋Xarope de limão siciliano  🍾Soda limonada 🧊E muuuuito gelo!  Se você, como eu, não curte um bloquinho de rua, mas adora beira de piscina e sol, esse aqui também vai pra você!🍹  Você tomaria? 👇">Mojito Virgin (sem alcool!)🍸  Quem disse que drink bom precisa de álcool?  No calor do verão e no clima do Carnaval, um mojito sem&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DUqueLtDgpV" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">40</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2026-01-24</td>
+          <td class="num">88</td>
+          <td class="num">7</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.045);">95</td>
+          <td class="cap" title="Tá calor aí? 🥵  Aqui não tá, mas mesmo assim não tem como não inventar uma desculpa pra tomar Lady AppleJack!  Criei esse drink em uma tarde super calorenta, pensando em refrescância e sabor! E ele ficou tão bom, que agora não tem mais hora pra tomar!  Vem fazer Lady AppleJack comigo e com a @easydrinks.oficial 🍸  Ingredientes: 🍃 Folhas de hortelã fresco 🍏 Xarope de maçã verde @easydrinks.oficial  🧊 Muito gelo sempre 💧 Água com gás  🍏 Fatias de maçã verde pra dar o toque final   Amasse as folhas de hortelã com o xarope de maçã verde, pra liberarem frescor.  Coloque a mistura em um copo com gelo, misture um pouco e complete com água gaseificada!  Mais fácil que isso, só eu indo na sua casa fazer pra você! 🤣  Já entrou pro time dos drinks sem álcool comigo? ❤️">Tá calor aí? 🥵  Aqui não tá, mas mesmo assim não tem como não inventar uma desculpa pra tomar Lady AppleJack!  Criei esse drink em&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DT5RmzfDc0E" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">41</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2026-01-29</td>
+          <td class="num">84</td>
+          <td class="num">9</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.045);">93</td>
+          <td class="cap" title="Cheguei com mais um drink delicinha pra esse calorão sem fim! ✨️  Dessa vez eu fiz um Fitzgerald, pra ficar bem princesa do verão, na beira da piscina! E lógico, zero trabalho, quando minha amiga @easydrinks.oficial vai comigo ❤️  Vem fazer: 🧊 Copo com gelo 🥃 Preparo Fitzgerald (já vem pronto, tá? Só colocar no copo!) 🍸Completa com água com gás  🍒 E um fio de xarope de frutas vermelhas que eu amo e coloco em absolutamente tudo!  PS: era meu sonho enrolar uma casca de limão em cima do drink pra soltar seus óleos essenciais na bebida 🗣  PS: era meu outro sonho enrolar uma casca de limão em uma decoração firulenta pra colocar na bebida 🤭  Já deu pra perceber que eu tenho uma coisinha com limões, né? 🤣  Gostaram desse? 🍹">Cheguei com mais um drink delicinha pra esse calorão sem fim! ✨️  Dessa vez eu fiz um Fitzgerald, pra ficar bem princesa do verão,&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DUG4-l8knBR" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">42</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2026-04-05</td>
+          <td class="num">81</td>
+          <td class="num">10</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.045);">91</td>
+          <td class="cap" title="Finalizando o feriado com a melhor bebida possível: Chocolate Quente com frutas vermelhas! 🐇🍓  Se você achou que eu uso meus saches da @easydrinks.oficial só naqueles drinks sem álcool deliciosos, se enganou! Aqui eu uso o sachê em qualquer oportunidade! ✨️  Esse chocolate quente com frutas vermelhas é uma das minhas bebidas favoritas pra servir na sobremesa ao receber pessoas, ou acompanhar uma leiturinha no fim do dia!  Ingredientes: - Sachê frutas vermelhas @easydrinks.oficial (com pedacinhos de frutas de verdade!) - Preparo para chocolate cremoso (eu amo o do @cafesantamonica e vocês já sabem disso!) - Leite liquido - Espuma de morango da @easydrinks.oficial pra dar um toque final perfeito!  Siga o modo de preparo do vídeo e aproveite!  Juro que essa é uma das melhores misturas possíveis! 🍓  #pascoa2026 #Páscoa #chocolate #chocolatequente">Finalizando o feriado com a melhor bebida possível: Chocolate Quente com frutas vermelhas! 🐇🍓  Se você achou que eu uso meus sache&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DWwfvHjjnpn" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">43</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2026-05-09</td>
+          <td class="num">80</td>
+          <td class="num">0</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.045);">80</td>
+          <td class="cap" title="A bebida perfeita pra receber a família! ✨️  Dia das mães batendo da porta. A casa fica cheia, você não tem mais tempo pra fazer nada além do grande almoço e precisa de uma bebida prática, mas muito elegante, pra manter todo mundo entretido!   Aí chega a @easydrinks.oficial com tudo que a gente precisa!  Pra essa mistura de clericout com sangria que eu chamei, simplesmente, de Amorada, eu usei:  - Sache de frutas vermelhas  - Sache de Pitaya - Preparo de Moscow Mule (pra dar aquela acidez que o vinho branco costuma trazer!) - Agua com gas - Hortelã e manjericão fresco  E ficou divino! Agora eu faço sempre que vou receber os amigos em casa!  Gostaram da ideia? ❤️">A bebida perfeita pra receber a família! ✨️  Dia das mães batendo da porta. A casa fica cheia, você não tem mais tempo pra fazer n&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DYIdmUhh8Cg" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">44</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a>, <a href="https://www.instagram.com/cafesantamonica/" target="_blank">@cafesantamonica</a></td>
+          <td class="num">2026-04-14</td>
+          <td class="num">70</td>
+          <td class="num">7</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.044);">77</td>
+          <td class="cap" title="Hoje o dia pede um brinde especial! ✨☕️  Para celebrar o Dia do Café, decidi tirar o meu ritual da zona de conforto e transformar a minha xícara favorita em algo refrescante e surpreendente.  Juntei duas das minhas marcas favoritas, que vocês já conhecem e que são presenças confirmadas aqui em casa, e o resultado não poderia ser outro: perfeição.  De um lado, o cuidado e o equilibrio do café especial com gostinho de fazenda da @cafesantamonica que vocês sabem que eu não troco por nada. Do outro, a praticidade e o sabor real da @easydrinks.oficial com o sachê de maracujá, que deixa tudo mais fácil! Um pouco de água com gás, gelo, e pronto: um Passion Coffee que é puro frescor!  É aquele tipo de drink que eu amo fazer quando não quero abrir mão do café, mas preciso de um toque diferente, de cafeteria fora de casa, pra me fazer feliz!   E você, como está celebrando o Dia do Café hoje? Já experimentou essa combinação? Pra mim, uma das melhores até agora!">Hoje o dia pede um brinde especial! ✨☕️  Para celebrar o Dia do Café, decidi tirar o meu ritual da zona de conforto e transformar &hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DXII0CoDt84" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">45</td>
+          <td class="inf"><a href="https://www.instagram.com/brunogelap/" target="_blank">@brunogelap</a></td>
+          <td class="num">2026-04-28</td>
+          <td class="num">64</td>
+          <td class="num">7</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.044);">71</td>
+          <td class="cap" title="Pra quem não sabe, eu não bebo mas isso não me impede de experimentar um trem gostosinho..  Não podia deixar de testar as espumas e bases da @easydrinks.oficial, então fui de um drink sem álcool de morango com pitaya, finalizado com uma espuma deliciosa de grapefruit com hibisco. Pra quem consome álcool, é uma base muito fácil e prática pra criar seus drinks.">Pra quem não sabe, eu não bebo mas isso não me impede de experimentar um trem gostosinho..  Não podia deixar de testar as espumas &hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DXrnH_XxvAJ" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">46</td>
+          <td class="inf"><a href="https://www.instagram.com/doceluciana/" target="_blank">@doceluciana</a></td>
+          <td class="num">2025-12-15</td>
+          <td class="num">65</td>
+          <td class="num">4</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.044);">69</td>
+          <td class="cap" title="Dia 5 com drinks sem álcool pro Natal!  E agora, meu preferido: Cosmopolitan! 🍒  Eu AMO Cosmopolitan, e quando eu vi o preparo pronto da @easydrinks.oficial dei um leve chilique! Mas demorei um pouco pra entender, testando algumas misturas pra chegar no sabor perfeito pra mim! E cheguei!✨️  A @easydrinks.oficial tem sido um grande ponto de apoio pra mim desde que parei de beber álcool. Por que tem preparos prontos e complementos perfeitos pra eu fazer meus mocktails (drinks sem álcool, mas com a mesma complexidade de sabores!) com muito mais facilidade e praticidade!  Então vamo pro Cosmopolitan perfeito:🍸  - 1 preparo de Cosmopolitan @easydrinks.oficial  - 200ml de água de coco (eu usei água de coco com polpa, pra deixar mais rosadinho, mas funciona igual com a água de coco tradicional!) - muito gelo na coqueteileira   E pra dar um charme no copo e aquele sustinho delicioso no primeiro gole, usei o xarope de morango e framboesa (Strawberry e Raspyberry da @easydrinks.oficial) na borda do copo e confeitos natalinos!🍒 - coloquei um pouco também no fundinho da taça, por que ele é delicioso e eu não resisti!  Ficou perfeito pra servir na ceia!🥂  Quem amou bate palma!💃">Dia 5 com drinks sem álcool pro Natal!  E agora, meu preferido: Cosmopolitan! 🍒  Eu AMO Cosmopolitan, e quando eu vi o preparo pro&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DSSwjKZDgNB" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">47</td>
+          <td class="inf"><a href="https://www.instagram.com/easydrinks.us/" target="_blank">@easydrinks.us</a>, <a href="https://www.instagram.com/americasfoodandbeverageshow/" target="_blank">@americasfoodandbeverageshow</a></td>
+          <td class="num">2025-09-16</td>
+          <td class="num">52</td>
+          <td class="num">7</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.044);">59</td>
+          <td class="cap" title="We are proud to share that we took part in the Americas Food &amp; Beverage Show, one of the largest trade shows in the industry, surrounded by 10,000+ professionals and 800+ exhibitors! 🍸🇺🇸 We offered tastings and highlighted what makes Easy Drinks so special: quality ingredients, convenience, and innovation, bringing the bar experience home! 🥂  ——  É com muito orgulho que apresentamos como foi a nossa participação na Americas Food &amp; Beverage Show, uma das maiores feiras do setor, ao lado de mais de 10.000 profissionais e 800 expositores!  No nosso stand, oferecemos degustações e mostramos o que torna a Easy Drinks tão especial: ingredientes de qualidade, praticidade e inovação, levando a experiência do bar para dentro de casa!">We are proud to share that we took part in the Americas Food &amp; Beverage Show, one of the largest trade shows in the industry, &hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DOqxgThjeJh" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="num idx">48</td>
+          <td class="inf"><a href="https://www.instagram.com/camillamalaquias/" target="_blank">@camillamalaquias</a></td>
+          <td class="num">2025-07-20</td>
+          <td class="num">3</td>
+          <td class="num">7</td>
+          <td class="num heat" style="background:rgba(15,41,66,0.041);">10</td>
+          <td class="cap" title="Meu drink favorito agora no conforto da minha casa. Amo @easydrinks.oficial 😮‍💨😍😍  . #easydrinks #moscoumule #receitas #drinkfacil #viralvideos #viral #blogger #viralreels #foryou">Meu drink favorito agora no conforto da minha casa. Amo @easydrinks.oficial 😮‍💨😍😍  . #easydrinks #moscoumule #receitas #drinkfacil&hellip;</td>
+          <td class="num"><a class="post-link-table" href="https://www.instagram.com/p/DMVizADR3-E" target="_blank">abrir &rarr;</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  <div class="report-footer-inner">
+    <div><strong>Metodologia.</strong> Dados coletados via Instagram Scraper API (RapidAPI) a partir do perfil @easydrinks.oficial. Posts considerados "colaboracoes" sao aqueles em que a coluna de username inclui ao menos um perfil alem da marca (co-autoria ou invited co-authors). Engajamento = likes + comments. Posts da propria marca sem co-autoria foram excluidos.</div>
+    <div><strong>EasyDrinks</strong> &middot; Influencer Report &middot; 27/05/2026 13:54</div>
+  </div>
+</footer>
+
+<script>
+let sortDir = {};
+function sortTable(colIdx, type) {
+  const table = document.getElementById('postsTable');
+  const tbody = table.querySelector('tbody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  sortDir[colIdx] = !sortDir[colIdx];
+  const dir = sortDir[colIdx] ? 1 : -1;
+  rows.sort((a, b) => {
+    let aVal = a.cells[colIdx].textContent.trim();
+    let bVal = b.cells[colIdx].textContent.trim();
+    if (type === 'num') {
+      aVal = parseFloat(aVal.replace(/[.,]/g, '')) || 0;
+      bVal = parseFloat(bVal.replace(/[.,]/g, '')) || 0;
+      return (aVal - bVal) * dir;
+    }
+    return aVal.localeCompare(bVal) * dir;
+  });
+  rows.forEach(r => tbody.appendChild(r));
+  document.querySelectorAll('thead th .arrow').forEach(s => s.textContent = '');
+  const arrow = table.querySelectorAll('thead th')[colIdx].querySelector('.arrow');
+  arrow.textContent = sortDir[colIdx] ? ' \u25B2' : ' \u25BC';
+}
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const rows = document.querySelectorAll('#postsTable tbody tr');
+  let visible = 0;
+  rows.forEach(r => {
+    const t = r.textContent.toLowerCase();
+    const show = !q || t.includes(q);
+    r.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('counter').textContent = visible + ' posts';
+}
+</script>
+
+</body>
+</html>

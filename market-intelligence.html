@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Intelligence Report &mdash; 05/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #FAFAF6;
+  --surface: #FFFFFF;
+  --surface-2: #F4F2EA;
+  --border: #E5E2D6;
+  --border-strong: #C9C4B0;
+  --ink: #1A1A1A;
+  --ink-2: #3D3D3D;
+  --muted: #7A766B;
+  --muted-2: #A8A399;
+  --navy: #0F2942;
+  --navy-soft: #1E4060;
+  --champagne: #B8956A;
+  --up: #2D6A4F;
+  --up-bg: #E8F0EC;
+  --down: #9B2C2C;
+  --down-bg: #F5E6E6;
+  --flat: #8B6F25;
+  --flat-bg: #F2EDDF;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+.mono { font-family: 'JetBrains Mono', monospace; font-feature-settings: 'tnum'; }
+
+/* HEADER */
+.report-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 56px 48px 40px;
+}
+.report-header-inner { max-width:1280px; margin:0 auto; }
+.eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--champagne); font-weight: 600; margin-bottom: 18px;
+}
+.report-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600; font-size: 3.2rem; line-height: 1.05;
+  color: var(--navy); letter-spacing: -0.01em; margin-bottom: 8px;
+}
+.report-subtitle {
+  font-size: 1.05rem; color: var(--ink-2); font-weight: 400;
+  max-width: 680px;
+}
+.report-meta {
+  display: flex; gap: 32px; flex-wrap: wrap;
+  margin-top: 28px; padding-top: 22px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem; color: var(--muted);
+}
+.report-meta div span { color: var(--ink); font-weight: 500; margin-left: 6px; }
+
+/* CONTAINER */
+.container { max-width: 1280px; margin: 0 auto; padding: 48px; }
+
+/* SECTION */
+.section { margin-bottom: 64px; }
+.section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 22px; }
+.section-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem; color: var(--champagne);
+  letter-spacing: 0.15em; font-weight: 600;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 600; color: var(--navy);
+  letter-spacing: -0.005em; line-height: 1.15;
+}
+.section-desc {
+  color: var(--muted); font-size: 0.92rem; max-width: 640px;
+  margin-top: 6px;
+}
+
+/* EXECUTIVE SUMMARY */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.insight {
+  background: var(--surface); padding: 26px 28px;
+  border-left: 3px solid transparent;
+}
+.insight-neutral { border-left-color: var(--navy); }
+.insight-up { border-left-color: var(--up); }
+.insight-down { border-left-color: var(--down); }
+.insight-muted { border-left-color: var(--muted-2); }
+.insight-label {
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600; margin-bottom: 10px;
+}
+.insight-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem; font-weight: 600; color: var(--navy);
+  line-height: 1.2; margin-bottom: 8px;
+}
+.insight-detail { font-size: 0.86rem; color: var(--ink-2); line-height: 1.5; }
+.insight-up .insight-value { color: var(--up); }
+.insight-down .insight-value { color: var(--down); }
+.insight-muted .insight-value { color: var(--muted); }
+
+/* FEATURED TABLE */
+.featured-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15,41,66,0.04), 0 4px 24px rgba(15,41,66,0.06);
+}
+.featured-table .table-meta {
+  padding: 18px 24px; border-bottom: 1px solid var(--border);
+  display: flex; gap: 14px; align-items: center;
+  font-size: 0.78rem; color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.legend-dot {
+  display: inline-block; width: 10px; height: 10px;
+  border-radius: 2px; vertical-align: middle; margin-right: 6px;
+  border: 1px solid var(--border-strong);
+}
+table { width: 100%; border-collapse: collapse; }
+.featured-table thead th {
+  background: var(--surface-2);
+  color: var(--navy);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 14px 12px; text-align: left;
+  border-bottom: 2px solid var(--navy);
+  white-space: nowrap;
+}
+.featured-table thead th.num { text-align: right; }
+.featured-table tbody tr { border-bottom: 1px solid var(--border); }
+.featured-table tbody tr:last-child { border-bottom: none; }
+.featured-table tbody tr:hover { background: rgba(184,149,106,0.06); }
+.featured-table td {
+  padding: 13px 12px;
+  font-size: 0.92rem;
+  vertical-align: middle;
+}
+.featured-table td.kw {
+  font-weight: 600; color: var(--navy);
+  white-space: nowrap;
+}
+.kw-tag {
+  display: inline-block; font-size: 0.65rem; font-weight: 500;
+  color: var(--muted); background: var(--surface-2);
+  padding: 2px 8px; border-radius: 10px; margin-left: 8px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.featured-table td.num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.featured-table td.heat { color: var(--ink); }
+.featured-table td.muted { color: var(--muted-2); }
+.featured-table td.growth.up { color: var(--up); font-weight: 600; }
+.featured-table td.growth.down { color: var(--down); font-weight: 600; }
+.featured-table td.growth.flat { color: var(--flat); font-weight: 600; }
+.featured-table tr.nodata td.kw { color: var(--muted); font-weight: 500; }
+
+/* CHART */
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 32px;
+  height: 480px;
+}
+
+/* PROFILES */
+.kw-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.kw-row {
+  display: grid;
+  grid-template-columns: 50px minmax(220px, 1.4fr) 130px 1fr 280px;
+  gap: 28px; align-items: center;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--border);
+}
+.kw-row:last-child { border-bottom: none; }
+.kw-row.no-data { grid-template-columns: 50px 1fr; opacity: 0.7; }
+.kw-rank {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem; font-weight: 600;
+  color: var(--champagne);
+}
+.kw-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem; font-weight: 600;
+  color: var(--navy); letter-spacing: -0.005em;
+  line-height: 1.2;
+}
+.kw-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+.kw-current { text-align: right; border-right: 1px solid var(--border); padding-right: 28px; }
+.kw-current-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 600;
+  color: var(--navy); line-height: 1;
+}
+.kw-current-label {
+  font-size: 0.7rem; color: var(--muted);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-top: 4px;
+}
+.kw-spark { height: 50px; }
+.sparkline { width: 100%; height: 100%; }
+.kw-growths { display: flex; gap: 8px; justify-content: flex-end; }
+.g {
+  flex: 1; min-width: 78px; max-width: 90px;
+  padding: 8px 10px; border-radius: 3px;
+  text-align: center;
+  border: 1px solid transparent;
+}
+.g-up   { background: var(--up-bg);   border-color: rgba(45,106,79,0.2);  }
+.g-down { background: var(--down-bg); border-color: rgba(155,44,44,0.2);  }
+.g-flat { background: var(--flat-bg); border-color: rgba(139,111,37,0.2); }
+.g-val {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem; font-weight: 600;
+}
+.g-up   .g-val { color: var(--up); }
+.g-down .g-val { color: var(--down); }
+.g-flat .g-val { color: var(--flat); }
+.g-lbl {
+  display: block;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* FOOTER */
+.report-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 32px 48px;
+  margin-top: 32px;
+}
+.report-footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; gap: 32px; flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.78rem; color: var(--muted);
+}
+.report-footer strong { color: var(--ink); font-weight: 600; }
+
+@media print {
+  body { background: white; }
+  .report-header { padding: 32px; }
+  .container { padding: 32px; }
+  .chart-card { break-inside: avoid; }
+  .kw-row { break-inside: avoid; }
+}
+
+@media (max-width: 980px) {
+  .report-header, .container, .report-footer { padding-left: 24px; padding-right: 24px; }
+  .report-title { font-size: 2.2rem; }
+  .kw-row { grid-template-columns: 1fr; gap: 12px; }
+  .kw-current { border-right: none; text-align: left; padding-right: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="report-header">
+  <div class="report-header-inner">
+    <div class="eyebrow">Confidential &middot; Market Intelligence</div>
+    <h1 class="report-title">Market Intelligence Report</h1>
+    <p class="report-subtitle">Volume de Busca - Marcas de Drinks &amp; Xaropes &middot; analise comparativa de volume de busca e tendencias temporais.</p>
+    <div class="report-meta">
+      <div>Mercado:<span>Brasil</span></div>
+      <div>Fonte:<span>DataForSEO &mdash; Google Ads Keyword Planner</span></div>
+      <div>Periodo:<span>Jan 2020 &mdash; Mar 2026</span></div>
+      <div>Emitido em:<span>27 de May de 2026</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-num">01 &mdash; Dados Detalhados</div>
+        <h2 class="section-title">Volume Mensal por Termo</h2>
+        <p class="section-desc">Tabela completa com volumes mensais, com intensidade de cor proporcional ao volume. Crescimentos calculados em janelas de 6 meses, 1 ano e 2 anos.</p>
+      </div>
+    </div>
+    <div class="featured-table">
+      <div class="table-meta">
+        <span><span class="legend-dot" style="background:rgba(15,41,66,0.04);"></span>menor volume</span>
+        <span><span class="legend-dot" style="background:rgba(15,41,66,0.36);"></span>maior volume</span>
+        <span style="margin-left:auto;">4 de 5 keywords com volume registrado</span>
+      </div>
+      <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th class='num'>Mar 2026</th><th class='num'>Out 2025</th><th class='num'>Jan 2025</th><th class='num'>Jan 2024</th><th class='num'>Nov 2023</th><th class='num'>Jun 2023</th><th class='num'>Jan 2023</th><th class='num'>Jan 2022</th><th class='num'>Jan 2021</th><th class='num'>Jan 2020</th>
+            <th class='num'>Cresc. 6m</th>
+            <th class='num'>Cresc. 1 ano</th>
+            <th class='num'>Cresc. 2 anos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class='kw'>monin xarope</td><td class='num heat' style='background:rgba(15,41,66,0.282);'>8.100</td><td class='num heat' style='background:rgba(15,41,66,0.249);'>6.600</td><td class='num heat' style='background:rgba(15,41,66,0.318);'>9.900</td><td class='num heat' style='background:rgba(15,41,66,0.36);'>12.100</td><td class='num heat' style='background:rgba(15,41,66,0.318);'>9.900</td><td class='num heat' style='background:rgba(15,41,66,0.249);'>6.600</td><td class='num heat' style='background:rgba(15,41,66,0.36);'>12.100</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num growth up'>+22.7%</td><td class='num growth down'>-18.2%</td><td class='num growth down'>-33.1%</td></tr><tr><td class='kw'>easy drinks</td><td class='num heat' style='background:rgba(15,41,66,0.143);'>2.400</td><td class='num heat' style='background:rgba(15,41,66,0.143);'>2.400</td><td class='num heat' style='background:rgba(15,41,66,0.222);'>5.400</td><td class='num heat' style='background:rgba(15,41,66,0.249);'>6.600</td><td class='num heat' style='background:rgba(15,41,66,0.282);'>8.100</td><td class='num heat' style='background:rgba(15,41,66,0.198);'>4.400</td><td class='num heat' style='background:rgba(15,41,66,0.318);'>9.900</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num growth flat'>0.0%</td><td class='num growth down'>-55.6%</td><td class='num growth down'>-63.6%</td></tr><tr><td class='kw'>xarope dilute</td><td class='num heat' style='background:rgba(15,41,66,0.118);'>1.600</td><td class='num heat' style='background:rgba(15,41,66,0.118);'>1.600</td><td class='num heat' style='background:rgba(15,41,66,0.143);'>2.400</td><td class='num heat' style='background:rgba(15,41,66,0.177);'>3.600</td><td class='num heat' style='background:rgba(15,41,66,0.158);'>2.900</td><td class='num heat' style='background:rgba(15,41,66,0.128);'>1.900</td><td class='num heat' style='background:rgba(15,41,66,0.158);'>2.900</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num growth flat'>0.0%</td><td class='num growth down'>-33.3%</td><td class='num growth down'>-55.6%</td></tr><tr><td class='kw'>begin drinks</td><td class='num heat' style='background:rgba(15,41,66,0.056);'>170</td><td class='num heat' style='background:rgba(15,41,66,0.059);'>210</td><td class='num heat' style='background:rgba(15,41,66,0.065);'>320</td><td class='num heat' style='background:rgba(15,41,66,0.065);'>320</td><td class='num heat' style='background:rgba(15,41,66,0.073);'>480</td><td class='num heat' style='background:rgba(15,41,66,0.05);'>90</td><td class='num heat' style='background:rgba(15,41,66,0.044);'>20</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num growth down'>-19.1%</td><td class='num growth down'>-46.9%</td><td class='num growth down'>-46.9%</td></tr><tr class='nodata'><td class='kw'>lambe lambe drinks<span class='kw-tag'>sem dados</span></td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td><td class='num muted'>&mdash;</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-num">02 &mdash; Tendencia Temporal</div>
+        <h2 class="section-title">Evolucao do Volume de Busca</h2>
+        <p class="section-desc">Linha do tempo comparativa entre os termos com volume registrado, de Janeiro de 2020 a Marco de 2026.</p>
+      </div>
+    </div>
+    <div class="chart-card">
+      <canvas id="trendChart"></canvas>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-num">03 &mdash; Ranking</div>
+        <h2 class="section-title">Termos por Volume Atual</h2>
+        <p class="section-desc">Ordenado pelo volume mais recente (Marco de 2026). Cada linha apresenta o pico historico, sparkline da serie e crescimento nas tres janelas analisadas.</p>
+      </div>
+    </div>
+    <div class="kw-list">
+      
+    <div class="kw-row">
+      <div class="kw-rank">01</div>
+      <div class="kw-main">
+        <div class="kw-title">monin xarope</div>
+        <div class="kw-sub">Pico de 12.100 buscas/mes &middot; media de 9.329</div>
+      </div>
+      <div class="kw-current">
+        <div class="kw-current-value">8.100</div>
+        <div class="kw-current-label">Mar 2026</div>
+      </div>
+      <div class="kw-spark">
+        <svg class="sparkline" viewBox="0 0 200 50" preserveAspectRatio="none">
+          <path d="M 66.7,3.0 L 88.9,47.0 L 111.1,20.6 L 133.3,3.0 L 155.6,20.6 L 177.8,47.0 L 200.0,35.0" fill="none" stroke="#0F2942" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        </div>
+      <div class="kw-growths">
+        <div class="g g-up"><span class="g-val">+22.7%</span><span class="g-lbl">6m</span></div>
+        <div class="g g-down"><span class="g-val">-18.2%</span><span class="g-lbl">1 ano</span></div>
+        <div class="g g-down"><span class="g-val">-33.1%</span><span class="g-lbl">2 anos</span></div>
+      </div>
+    </div>
+    
+    <div class="kw-row">
+      <div class="kw-rank">02</div>
+      <div class="kw-main">
+        <div class="kw-title">easy drinks</div>
+        <div class="kw-sub">Pico de 9.900 buscas/mes &middot; media de 5.600</div>
+      </div>
+      <div class="kw-current">
+        <div class="kw-current-value">2.400</div>
+        <div class="kw-current-label">Mar 2026</div>
+      </div>
+      <div class="kw-spark">
+        <svg class="sparkline" viewBox="0 0 200 50" preserveAspectRatio="none">
+          <path d="M 66.7,3.0 L 88.9,35.3 L 111.1,13.6 L 133.3,22.4 L 155.6,29.4 L 177.8,47.0 L 200.0,47.0" fill="none" stroke="#0F2942" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        </div>
+      <div class="kw-growths">
+        <div class="g g-flat"><span class="g-val">0.0%</span><span class="g-lbl">6m</span></div>
+        <div class="g g-down"><span class="g-val">-55.6%</span><span class="g-lbl">1 ano</span></div>
+        <div class="g g-down"><span class="g-val">-63.6%</span><span class="g-lbl">2 anos</span></div>
+      </div>
+    </div>
+    
+    <div class="kw-row">
+      <div class="kw-rank">03</div>
+      <div class="kw-main">
+        <div class="kw-title">xarope dilute</div>
+        <div class="kw-sub">Pico de 3.600 buscas/mes &middot; media de 2.414</div>
+      </div>
+      <div class="kw-current">
+        <div class="kw-current-value">1.600</div>
+        <div class="kw-current-label">Mar 2026</div>
+      </div>
+      <div class="kw-spark">
+        <svg class="sparkline" viewBox="0 0 200 50" preserveAspectRatio="none">
+          <path d="M 66.7,18.4 L 88.9,40.4 L 111.1,18.4 L 133.3,3.0 L 155.6,29.4 L 177.8,47.0 L 200.0,47.0" fill="none" stroke="#0F2942" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        </div>
+      <div class="kw-growths">
+        <div class="g g-flat"><span class="g-val">0.0%</span><span class="g-lbl">6m</span></div>
+        <div class="g g-down"><span class="g-val">-33.3%</span><span class="g-lbl">1 ano</span></div>
+        <div class="g g-down"><span class="g-val">-55.6%</span><span class="g-lbl">2 anos</span></div>
+      </div>
+    </div>
+    
+    <div class="kw-row">
+      <div class="kw-rank">04</div>
+      <div class="kw-main">
+        <div class="kw-title">begin drinks</div>
+        <div class="kw-sub">Pico de 480 buscas/mes &middot; media de 230</div>
+      </div>
+      <div class="kw-current">
+        <div class="kw-current-value">170</div>
+        <div class="kw-current-label">Mar 2026</div>
+      </div>
+      <div class="kw-spark">
+        <svg class="sparkline" viewBox="0 0 200 50" preserveAspectRatio="none">
+          <path d="M 66.7,47.0 L 88.9,40.3 L 111.1,3.0 L 133.3,18.3 L 155.6,18.3 L 177.8,28.8 L 200.0,32.7" fill="none" stroke="#0F2942" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        </div>
+      <div class="kw-growths">
+        <div class="g g-down"><span class="g-val">-19.1%</span><span class="g-lbl">6m</span></div>
+        <div class="g g-down"><span class="g-val">-46.9%</span><span class="g-lbl">1 ano</span></div>
+        <div class="g g-down"><span class="g-val">-46.9%</span><span class="g-lbl">2 anos</span></div>
+      </div>
+    </div>
+    
+        <div class="kw-row no-data">
+          <div class="kw-rank">05</div>
+          <div class="kw-main">
+            <div class="kw-title">lambe lambe drinks</div>
+            <div class="kw-sub">Sem volume registrado no Google Ads (Brasil)</div>
+          </div>
+        </div>
+        
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  <div class="report-footer-inner">
+    <div><strong>Metodologia.</strong> Dados extraidos via DataForSEO Google Ads API (Keyword Planner). Volumes representam buscas mensais medias arredondadas pelo Google. Janelas de crescimento calculadas pela variacao percentual entre o periodo final e o periodo inicial. Termos sem volume podem indicar marca emergente, regional ou nao indexada.</div>
+    <div><strong>Market Intelligence Report</strong> &middot; 27 de May de 2026</div>
+  </div>
+</footer>
+
+<script>
+const ctx = document.getElementById('trendChart').getContext('2d');
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ["Jan 2020", "Jan 2021", "Jan 2022", "Jan 2023", "Jun 2023", "Nov 2023", "Jan 2024", "Jan 2025", "Out 2025", "Mar 2026"],
+    datasets: [{"label": "monin xarope", "data": [null, null, null, 12100, 6600, 9900, 12100, 9900, 6600, 8100], "borderColor": "#0F2942", "backgroundColor": "#0F29421A", "tension": 0.35, "spanGaps": true, "pointRadius": 4, "pointHoverRadius": 7, "pointBackgroundColor": "#0F2942", "pointBorderColor": "#fff", "pointBorderWidth": 1.5, "borderWidth": 2.5, "fill": false}, {"label": "easy drinks", "data": [null, null, null, 9900, 4400, 8100, 6600, 5400, 2400, 2400], "borderColor": "#B8956A", "backgroundColor": "#B8956A1A", "tension": 0.35, "spanGaps": true, "pointRadius": 4, "pointHoverRadius": 7, "pointBackgroundColor": "#B8956A", "pointBorderColor": "#fff", "pointBorderWidth": 1.5, "borderWidth": 2.5, "fill": false}, {"label": "xarope dilute", "data": [null, null, null, 2900, 1900, 2900, 3600, 2400, 1600, 1600], "borderColor": "#5B7C99", "backgroundColor": "#5B7C991A", "tension": 0.35, "spanGaps": true, "pointRadius": 4, "pointHoverRadius": 7, "pointBackgroundColor": "#5B7C99", "pointBorderColor": "#fff", "pointBorderWidth": 1.5, "borderWidth": 2.5, "fill": false}, {"label": "begin drinks", "data": [null, null, null, 20, 90, 480, 320, 320, 210, 170], "borderColor": "#8B6F47", "backgroundColor": "#8B6F471A", "tension": 0.35, "spanGaps": true, "pointRadius": 4, "pointHoverRadius": 7, "pointBackgroundColor": "#8B6F47", "pointBorderColor": "#fff", "pointBorderWidth": 1.5, "borderWidth": 2.5, "fill": false}]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: {
+          color: '#1A1A1A',
+          font: { family: 'Inter', size: 12, weight: '500' },
+          padding: 18, boxWidth: 14, boxHeight: 14, usePointStyle: true
+        }
+      },
+      tooltip: {
+        backgroundColor: '#FFFFFF',
+        borderColor: '#0F2942',
+        borderWidth: 1,
+        titleColor: '#0F2942',
+        bodyColor: '#1A1A1A',
+        titleFont: { family: 'Inter', weight: '600', size: 12 },
+        bodyFont: { family: 'JetBrains Mono', size: 12 },
+        padding: 12,
+        cornerRadius: 4,
+        displayColors: true,
+        boxPadding: 6,
+        callbacks: {
+          label: function(c) {
+            return ' ' + c.dataset.label + ': ' + (c.parsed.y != null ? c.parsed.y.toLocaleString('pt-BR') : 'sem dados');
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { color: '#7A766B', font: { family: 'Inter', size: 11 } },
+        grid: { color: '#E5E2D6', drawTicks: false },
+        border: { color: '#C9C4B0' }
+      },
+      y: {
+        ticks: {
+          color: '#7A766B',
+          font: { family: 'JetBrains Mono', size: 11 },
+          callback: v => v.toLocaleString('pt-BR')
+        },
+        grid: { color: '#E5E2D6', drawTicks: false },
+        border: { display: false },
+        beginAtZero: true
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
